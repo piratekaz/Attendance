@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attendance</title>
+<meta name="claude:search" content="A playful attendance tracker. Add subjects with a target percentage, tap Present or Absent per hour, and see how many hours you can miss or must attend. Styled like a scrapbook portfolio page: ruled notebook paper, pixel title, handwritten notes, taped cards and colorful sticker tags.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Inter:wght@400;600;800&family=Pixelify+Sans:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ye:#f2c240;--gr:#1fa463;--pk:#ff4f9a;--bl:#2a4fd6;--or:#e8643c;--mi:#a8dcc0;--st:#1a1614;
+--bg:#8b8b8b;--gl:rgba(255,255,255,.3);--paper:#fbfbf8;--rule:#dfe3ea;--sf:#fff;--tx:#1a1614;--mu:#5b564f;--bd:#1a1614;--track:#e6e3da;
+--ok:#12804a;--warn:#b45309;--bad:#d92d20;--none:#5b564f;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3b3a38;--gl:rgba(255,255,255,.07);--paper:#242321;--rule:#33312e;--sf:#2d2b28;--tx:#f3efe6;--mu:#b3ada2;--bd:#f3efe6;--track:#434039;--ok:#4ade80;--warn:#fbbf24;--bad:#ff7b72;--none:#b3ada2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#3b3a38;--gl:rgba(255,255,255,.07);--paper:#242321;--rule:#33312e;--sf:#2d2b28;--tx:#f3efe6;--mu:#b3ada2;--bd:#f3efe6;--track:#434039;--ok:#4ade80;--warn:#fbbf24;--bad:#ff7b72;--none:#b3ada2;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;padding:0 10px;color:var(--tx);font:15px/1.45 "Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background-color:var(--bg);background-image:linear-gradient(90deg,var(--gl) 2px,transparent 2px),linear-gradient(var(--gl) 2px,transparent 2px);background-size:44px 44px}
+main{max-width:900px;margin:0 auto;min-height:100vh;padding:0 16px 56px;background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 25px,var(--rule) 25px 26px)}
+.hw{font-family:"Gochi Hand","Comic Sans MS",cursive;letter-spacing:0}
+.mono{font-family:"Space Mono",ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:700}
+.mu{color:var(--mu);font-size:13px}
+/* nav */
+.nav{display:flex;align-items:center;gap:8px;margin:0 -16px 26px;padding:8px 12px;background:var(--paper);border-bottom:1px solid var(--bd)}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--pk);border:2px solid var(--st);flex:none}
+.tab-h{background:var(--ye);color:var(--st);padding:9px 14px;margin-left:4px}
+.nav .sp{flex:1}
+.cta{font-family:"Space Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:700;background:var(--sf);border:2px solid var(--bd);border-radius:2px;padding:8px 14px}
+/* hero */
+.hero{text-align:center;position:relative;padding-bottom:6px}
+.hello{font-size:17px;color:var(--tx)}
+.namebox{display:inline-block;position:relative;margin:6px 0 4px;padding:6px 26px 8px;border:2px solid var(--or);transform:rotate(-1deg);background:var(--paper)}
+h1{margin:0;font:700 clamp(34px,10vw,64px)/1 "Pixelify Sans","Courier New",monospace;letter-spacing:.02em;text-transform:uppercase}
+.pill{position:absolute;font-family:"Space Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--st);padding:5px 10px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.2);white-space:nowrap}
+.p1{background:var(--mi);top:-14px;left:-34px;transform:rotate(-3deg)}.p2{background:var(--ye);top:-14px;right:-34px;transform:rotate(3deg)}
+.tag{display:inline-block;font-size:14px;color:var(--st);padding:3px 12px;transform:rotate(-2deg);margin:10px 4px 0;background:var(--ye)}
+.big{font:700 clamp(54px,16vw,92px)/1 "Pixelify Sans","Courier New",monospace;font-variant-numeric:tabular-nums;margin-top:14px}
+.ovl{font-size:20px;margin-top:10px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.stat{min-width:104px;padding:8px 14px;color:var(--st);border:2px solid var(--st);box-shadow:3px 3px 0 var(--st);text-align:left}
+.stat:nth-child(1){background:var(--ye);transform:rotate(-2deg)}.stat:nth-child(2){background:var(--pk);transform:rotate(1.5deg)}.stat:nth-child(3){background:var(--gr);transform:rotate(-1deg);color:#fff}
+.stat .l{display:block;font:700 10px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.stat b{display:block;font:700 26px "Pixelify Sans",monospace;font-variant-numeric:tabular-nums}
+/* hours stepper */
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:26px 0 18px}
+.step{display:inline-flex;align-items:center;gap:10px;background:var(--sf);border:2px solid var(--bd);border-radius:999px;padding:4px 6px;box-shadow:3px 3px 0 var(--bd)}
+.step span{min-width:112px;text-align:center;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase}
+/* cards */
+.grid{display:grid;gap:30px 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{--k:var(--ye);position:relative;background:var(--sf);border:2px solid var(--bd);padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:5px 5px 0 var(--bd);transition:transform .15s,box-shadow .15s}
+.card:nth-child(4n+2){--k:var(--gr)}.card:nth-child(4n+3){--k:var(--pk)}.card:nth-child(4n+4){--k:var(--bl)}
+.card:nth-child(odd){transform:rotate(-.5deg)}.card:nth-child(even){transform:rotate(.5deg)}
+.card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--bd)}
+.card::before{content:"";position:absolute;top:-12px;right:22px;width:64px;height:22px;background:rgba(242,194,64,.75);transform:rotate(4deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.tabl{margin:0 -16px;padding:7px 16px;background:var(--k);color:var(--st);border-bottom:2px solid var(--bd)}
+.card:nth-child(4n+4) .tabl,.card:nth-child(4n+2) .tabl{color:#fff}
+.head{display:flex;gap:14px;align-items:center}
+.ring{width:80px;height:80px;flex:none}
+.trk{stroke:var(--track)}.tick{stroke:var(--tx)}
+.rt{font:700 17px "Pixelify Sans","Courier New",monospace;fill:var(--tx)}
+.name{font-weight:800;font-size:18px;letter-spacing:-.02em;word-break:break-word}
+.msg{padding:9px 12px;font-family:"Gochi Hand","Comic Sans MS",cursive;font-size:17px;line-height:1.25;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border-left:4px solid var(--c)}
+.ok{--c:var(--ok)}.warn{--c:var(--warn)}.bad{--c:var(--bad)}.none{--c:var(--none)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+button{font:inherit;cursor:pointer;color:var(--tx);background:var(--sf);border:2px solid var(--bd);border-radius:2px;padding:10px 16px;transition:transform .1s,box-shadow .1s}
+button:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--bd)}
+button:active:not(:disabled){transform:translate(1px,1px);box-shadow:none}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.pri{background:#1a1614;color:#fff;border-color:#1a1614;font:700 11px "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.pri:hover:not(:disabled){box-shadow:3px 3px 0 var(--or)}
+.pb,.ab{flex:1;font:700 12px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--st);border-color:var(--st)}
+.pb{background:var(--gr);color:#fff}.ab{background:var(--pk)}
+.sm{padding:6px 11px;font:700 11px "Space Mono",monospace;text-transform:uppercase}
+.ic{width:34px;height:34px;padding:0;font-size:18px;line-height:1;border-radius:50%}
+.dng{color:var(--bad);border-color:var(--bad)}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;background:var(--sf);border:2px dashed var(--bd);color:var(--mu);font-family:"Gochi Hand",cursive;font-size:20px}
+.empty b{color:var(--tx)}
+input{font:inherit;font-size:16px;color:var(--tx);background:var(--paper);border:2px solid var(--bd);border-radius:2px;padding:10px 12px;width:100%;min-width:0}
+input:focus{outline:none;box-shadow:3px 3px 0 var(--or)}
+dialog{border:2px solid var(--bd);border-radius:2px;padding:22px;width:min(92vw,420px);color:var(--tx);background:var(--paper);box-shadow:8px 8px 0 var(--bd)}
+dialog::backdrop{background:rgba(26,22,20,.55)}
+dialog h2{margin:0 0 6px;font:700 24px "Pixelify Sans",monospace;text-transform:uppercase}
+dialog label{display:block;font:700 11px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin:12px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--bad);font-size:13px;font-weight:700;min-height:18px;margin-top:10px}
+.end{justify-content:flex-end;margin-top:6px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:none;z-index:15;padding:14px 20px;box-shadow:4px 4px 0 var(--or)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#1a1614;color:#fff;border:2px solid #fff;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;font-size:14px;box-shadow:4px 4px 0 var(--or);max-width:92vw;z-index:20}
+.toast[hidden]{display:none}
+.toast button{background:var(--ye);color:var(--st);border:0;padding:6px 14px;font:700 11px "Space Mono",monospace;text-transform:uppercase}
+@media (max-width:640px){#add{display:none}.fab{display:inline-flex}main{padding-bottom:110px}.bar .hwh{display:none}.p1{left:-12px}.p2{right:-12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Top"><span class="dot"></span><span class="tab-h mono">★ Home</span><span class="sp"></span><button class="cta" id="add" type="button">+ Add subject</button></nav>
+
+<section class="hero" aria-label="Overall">
+  <div class="hello hw">my tracker is</div>
+  <div class="namebox"><span class="pill p1">Track hours</span><h1>Attendance</h1><span class="pill p2">Stay on target</span></div>
+  <div><span class="tag hw">Student Edition</span></div>
+  <div class="ovl hw">overall attendance</div>
+  <div class="big" id="ov">—</div>
+  <div class="stats"><div class="stat"><span class="l">Subjects</span><b id="sn">0</b></div><div class="stat"><span class="l">Below target</span><b id="sl">0</b></div><div class="stat"><span class="l">Hours held</span><b id="sh">0</b></div></div>
+</section>
+
+<div class="bar">
+  <div class="step"><button class="ic" id="hm" type="button" aria-label="Fewer hours">−</button><span id="hl">1 hour per mark</span><button class="ic" id="hp" type="button" aria-label="More hours">+</button></div>
+  <span class="mu hw hwh" style="font-size:17px">Set the hours, then tap Present or Absent.</span>
+</div>
+
+<section class="grid" id="list" aria-live="polite"></section>
+<p class="mu hw" style="font-size:16px">Saved in this browser only.</p>
+</main>
+
+<button class="pri fab" id="fab" type="button">+ Add subject</button>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dlg">
+<form id="form" novalidate>
+  <h2 id="dt">Add subject</h2>
+  <label for="n">Subject name</label><input id="n" maxlength="60" autocomplete="off" placeholder="e.g. Anatomy">
+  <label for="t">Target attendance % (1–100)</label><input id="t" inputmode="numeric" value="75">
+  <div class="two"><div><label for="a">Attended hours so far</label><input id="a" inputmode="numeric" value="0"></div><div><label for="c">Total hours so far</label><input id="c" inputmode="numeric" value="0"></div></div>
+  <div class="err" id="err" role="alert"></div>
+  <div class="row end"><button type="button" id="cx" class="sm">Cancel</button><button class="pri" type="submit">Save</button></div>
+</form>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var K="attendance-v3",HK="attendance-h",CIRC=226.19,S=[],pd=null,ed=null,H=1,tt=null,last=null;
+var $=function(i){return document.getElementById(i)};
+function int(v,lo,hi,d){var n=Math.floor(Number(v));return isFinite(n)?Math.min(hi,Math.max(lo,n)):d}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function hr(n){return n+" hour"+(n===1?"":"s")}
+function pc(a,c){return c>0?(Math.floor(a*1000/c)/10).toFixed(1):"0.0"} // truncated: never rounds up to the target
+
+function load(){
+  try{
+    var d=JSON.parse(localStorage.getItem(K)||"[]");if(!Array.isArray(d))d=[];
+    S=d.filter(function(s){return s&&typeof s.name==="string"&&s.name.trim()}).map(function(s){
+      var c=int(s.c,0,1e5,0),a=Math.min(int(s.a,0,1e5,0),c);
+      return{id:String(s.id||uid()),name:s.name.trim().slice(0,60),t:int(s.t,1,100,75),a:a,c:c,u:[]};
+    });
+  }catch(e){S=[]}
+}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+
+/* Whole-number math, so no rounding errors. t = target percent (1..100) */
+function status(s){
+  if(s.c<=0)return{k:"none",m:"Mark your first hour to see where you stand.",low:false};
+  var diff=100*s.a-s.t*s.c;                    // >= 0 means at or above target
+  if(diff>=0){
+    var miss=Math.floor(diff/s.t);             // hours you can still miss
+    return miss>0?{k:"ok",m:"You can miss "+hr(miss)+" and stay at "+s.t+"% or above.",low:false}
+                 :{k:"warn",m:"Right at target. Missing any hour drops you below "+s.t+"%.",low:false};
+  }
+  if(s.t>=100)return{k:"bad",m:"A 100% target can't be recovered after a missed hour.",low:true};
+  return{k:"bad",m:"Attend the next "+hr(Math.ceil(-diff/(100-s.t)))+" in a row to reach "+s.t+"%.",low:true};
+}
+
+function card(s,i){
+  var st=status(s),pct=s.c>0?s.a/s.c*100:0,col="var(--"+st.k+")";
+  var off=CIRC*(1-Math.min(100,pct)/100);
+  var del=pd===s.id?'<button class="sm dng" data-x="delc">Confirm</button><button class="sm" data-x="delx">Cancel</button>':'<button class="sm" data-x="del">Delete</button>';
+  return'<article class="card" data-id="'+esc(s.id)+'"><div class="tabl mono">+ Subject '+("0"+(i+1)).slice(-2)+'</div><div class="head">'
+    +'<svg class="ring" viewBox="0 0 84 84" role="img" aria-label="'+pc(s.a,s.c)+' percent"><circle class="trk" cx="42" cy="42" r="36" fill="none" stroke-width="7"/>'
+    +(pct>0?'<circle cx="42" cy="42" r="36" fill="none" style="stroke:'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+off+'" transform="rotate(-90 42 42)"/>':"")
+    +'<line class="tick" x1="42" y1="1" x2="42" y2="11" stroke-width="2.5" stroke-linecap="round" transform="rotate('+(s.t*3.6)+' 42 42)"/>'
+    +'<text class="rt" x="42" y="47" text-anchor="middle">'+pc(s.a,s.c)+'%</text></svg>'
+    +'<div><div class="name">'+esc(s.name)+'</div><div class="mu">'+s.a+' of '+s.c+' hours · target '+s.t+'%</div></div></div>'
+    +'<div class="msg '+st.k+'">'+esc(st.m)+'</div>'
+    +'<div class="row"><button class="pb" data-x="P">Present · '+H+'h</button><button class="ab" data-x="A">Absent · '+H+'h</button></div>'
+    +'<div class="foot"><button class="sm" data-x="undo"'+(s.u.length?"":" disabled")+'>Undo</button><span class="row"><button class="sm" data-x="edit">Edit</button>'+del+'</span></div></article>';
+}
+
+function render(){
+  var A=0,C=0,low=0;
+  S.forEach(function(s){A+=s.a;C+=s.c;if(status(s).low)low++});
+  $("ov").textContent=pc(A,C)+"%";$("sn").textContent=S.length;$("sl").textContent=low;$("sh").textContent=C;
+  $("list").innerHTML=S.length?S.map(card).join(""):'<div class="empty"><b>No subjects yet</b><br>Tap “+ Add subject” to start tracking.</div>';
+}
+
+$("list").addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-x]");if(!b)return;
+  var box=b.closest("[data-id]"),id=box&&box.getAttribute("data-id"),s=null;
+  S.forEach(function(z){if(z.id===id)s=z});if(!s)return;
+  var x=b.getAttribute("data-x");
+  if(x==="del"){pd=id;render();return}
+  if(x==="delx"){pd=null;render();return}
+  pd=null;
+  if(x==="edit"){openDlg(s);return}
+  if(x==="P"||x==="A"){var da=x==="P"?H:0;s.a+=da;s.c+=H;s.u.push([da,H]);if(s.u.length>50)s.u.shift();toast(s,s.name+": "+(x==="P"?"Present":"Absent")+" "+H+"h")}
+  else if(x==="undo"){var l=s.u.pop();if(l){s.a=Math.max(0,s.a-l[0]);s.c=Math.max(0,s.c-l[1])}}
+  else if(x==="delc")S=S.filter(function(z){return z!==s});
+  save();render();
+});
+function setH(n){H=int(n,1,12,1);$("hl").textContent=H+(H===1?" hour":" hours")+" per mark";try{localStorage.setItem(HK,H)}catch(e){}render()}
+function step(d){setH(H+d)}
+function undoFor(s){var l=s.u.pop();if(l){s.a=Math.max(0,s.a-l[0]);s.c=Math.max(0,s.c-l[1])}}
+function toast(s,m){last=s.id;var t=$("toast");t.innerHTML='<span>'+esc(m)+'</span><button type="button" id="tu">Undo</button>';t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},4000)}
+$("toast").addEventListener("click",function(ev){if(!ev.target.closest("#tu"))return;var s=null;S.forEach(function(z){if(z.id===last)s=z});if(s){undoFor(s);save();render()}$("toast").hidden=true});
+$("hm").onclick=function(){step(-1)};$("hp").onclick=function(){step(1)};
+
+function openDlg(s){
+  ed=s?s.id:null;$("dt").textContent=s?"Edit subject":"Add subject";
+  $("n").value=s?s.name:"";$("t").value=s?s.t:75;$("a").value=s?s.a:0;$("c").value=s?s.c:0;$("err").textContent="";
+  $("dlg").showModal();$("n").focus();
+}
+$("add").onclick=function(){openDlg(null)};$("fab").onclick=function(){openDlg(null)};
+$("cx").onclick=function(){$("dlg").close()};
+function num(v){v=String(v).trim();if(v==="")return 0;var n=Number(v);return Number.isInteger(n)&&n>=0&&n<=100000?n:NaN}
+$("form").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var name=$("n").value.trim(),tv=String($("t").value).trim(),t=Number(tv),a=num($("a").value),c=num($("c").value),e="";
+  if(!name)e="Enter a subject name.";
+  else if(S.some(function(s){return s.id!==ed&&s.name.toLowerCase()===name.toLowerCase()}))e="That subject already exists.";
+  else if(tv===""||!Number.isInteger(t)||t<1||t>100)e="Target must be a whole number from 1 to 100.";
+  else if(isNaN(a)||isNaN(c))e="Hours must be whole numbers (0 or more).";
+  else if(a>c)e="Attended hours can't be more than total hours.";
+  $("err").textContent=e;if(e)return;
+  var cur=null;S.forEach(function(s){if(s.id===ed)cur=s});
+  if(cur){cur.name=name;cur.t=t;cur.a=a;cur.c=c;cur.u=[]}
+  else S.push({id:uid(),name:name,t:t,a:a,c:c,u:[]});
+  $("dlg").close();save();render();
+});
+
+load();try{H=int(localStorage.getItem(HK),1,12,1)}catch(e){}setH(H);
+})();
+</script>
+</body>
+</html>

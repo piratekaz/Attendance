@@ -214,6 +214,16 @@ body[data-theme="dark"] .tabl{background:#536c43;color:#fff!important}
 body[data-theme="dark"] .searchbox,body[data-theme="dark"] .tools select,body[data-theme="dark"] .tool-btn,body[data-theme="dark"] input,body[data-theme="dark"] dialog{background:#26352d;color:#eee8da;border-color:#71865e}
 body[data-theme="dark"] .pb{background:#568b38;color:#fff}body[data-theme="dark"] .ab{background:#754c42;color:#fff}
 @media(max-width:640px){.tools{grid-template-columns:1fr;gap:9px;padding:11px}.tools select{width:100%}.tool-btn{min-width:calc(50% - 6px)}}
+/* Second-pass layout, feedback and contrast fixes */
+.bulk{display:flex;gap:8px;flex-wrap:wrap}.bulk .tool-btn{flex:0 1 auto;min-width:110px}
+.goal{display:grid;gap:6px}.goal-label{display:flex;justify-content:space-between;align-items:center;font:700 10px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}.goal-label b{color:var(--grass-dark)}
+.goal-track{height:8px;border-radius:99px;background:#e7dfcf;overflow:hidden;border:1px solid #d8c8ad}.goal-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8ab96a,#568b38);transition:width .2s ease}
+.step button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+body[data-theme="dark"]{--tx:#f0eee5;--mu:#c1c9bd;--paper:#283a30;--sf:#34483a;--bd:#8ba17b;--track:#50624f;--ok:#9bd47c;--warn:#f1c36e;--bad:#ff9786;--none:#c1c9bd;--grass:#76ad55;--grass-dark:#426d31}
+body[data-theme="dark"] .goal-track{background:#4b5d4a;border-color:#71865e}body[data-theme="dark"] .goal-label b{color:#a9d78d}
+body[data-theme="dark"] .stat{background:#34483a!important;color:#f0eee5!important}body[data-theme="dark"] .stat .l{color:#c1c9bd}
+body[data-theme="dark"] .msg{background:rgba(255,255,255,.07)}body[data-theme="dark"] .ring .rt{fill:#f0eee5}
+@media(max-width:640px){.bulk{width:100%}.bulk .tool-btn{flex:1;min-width:0}.bar{align-items:flex-start}.step{max-width:100%}}
 </style>
 </head>
 <body>
@@ -231,7 +241,7 @@ body[data-theme="dark"] .pb{background:#568b38;color:#fff}body[data-theme="dark"
 
 <div class="bar">
   <div class="step"><button class="ic" id="hm" type="button" aria-label="Fewer hours">−</button><span id="hl">1 hour per mark</span><button class="ic" id="hp" type="button" aria-label="More hours">+</button></div>
-  <span class="mu hw hwh" style="font-size:17px">Set the hours, then tap Present or Absent.</span>
+  <span class="mu hw hwh" style="font-size:17px">Set hours, then mark attendance.</span><div class="bulk"><button class="tool-btn" id="allPresent" type="button">✓ All present</button><button class="tool-btn" id="allAbsent" type="button">× All absent</button></div>
 </div>
 
 <section class="tools" aria-label="Attendance tools">
@@ -270,7 +280,7 @@ function load(){
     var d=JSON.parse(localStorage.getItem(K)||"[]");if(!Array.isArray(d))d=[];
     S=d.filter(function(s){return s&&typeof s.name==="string"&&s.name.trim()}).map(function(s){
       var c=int(s.c,0,1e5,0),a=Math.min(int(s.a,0,1e5,0),c);
-      return{id:String(s.id||uid()),name:s.name.trim().slice(0,60),t:int(s.t,1,100,75),a:a,c:c,u:[]};
+      var hist=Array.isArray(s.u)?s.u.filter(function(x){return Array.isArray(x)&&x.length===2&&Number.isInteger(x[0])&&Number.isInteger(x[1])&&x[0]>=0&&x[1]>=0&&x[0]<=x[1]}).slice(-50):[];\n      return{id:String(s.id||uid()),name:s.name.trim().slice(0,60),t:int(s.t,1,100,75),a:a,c:c,u:hist};
     });
   }catch(e){S=[]}
 }
@@ -299,7 +309,7 @@ function card(s,i){
     +'<line class="tick" x1="42" y1="1" x2="42" y2="11" stroke-width="2.5" stroke-linecap="round" transform="rotate('+(s.t*3.6)+' 42 42)"/>'
     +'<text class="rt" x="42" y="47" text-anchor="middle">'+pc(s.a,s.c)+'%</text></svg>'
     +'<div><div class="name">'+esc(s.name)+'</div><div class="mu">'+s.a+' of '+s.c+' hours · target '+s.t+'%</div></div></div>'
-    +'<div class="msg '+st.k+'">'+esc(st.m)+'</div>'
+    +'<div class="msg '+st.k+'">'+esc(st.m)+'</div>'\n    +'<div class="goal"><div class="goal-label"><span>Target progress</span><b>'+(s.c?Math.min(100,Math.floor((s.a/s.c*100)/s.t*100)):0)+'%</b></div><div class="goal-track"><span style="width:'+(s.c?Math.min(100,(s.a/s.c*100)/s.t*100):0)+'%"></span></div></div>'
     +'<div class="row"><button class="pb" data-x="P">Present · '+H+'h</button><button class="ab" data-x="A">Absent · '+H+'h</button></div>'
     +'<div class="foot"><button class="sm" data-x="undo"'+(s.u.length?"":" disabled")+'>Undo</button><span class="row"><button class="sm" data-x="edit">Edit</button>'+del+'</span></div></article>';
 }
@@ -333,7 +343,7 @@ $("list").addEventListener("click",function(ev){
   else if(x==="delc")S=S.filter(function(z){return z!==s});
   save();render();
 });
-function setH(n){H=int(n,1,12,1);$("hl").textContent=H+(H===1?" hour":" hours")+" per mark";try{localStorage.setItem(HK,H)}catch(e){}render()}
+function setH(n){H=int(n,1,12,1);$("hl").textContent=H+(H===1?" hour":" hours")+" per mark";$("hm").disabled=H<=1;$("hp").disabled=H>=12;try{localStorage.setItem(HK,H)}catch(e){}render()}
 function step(d){setH(H+d)}
 function undoFor(s){var l=s.u.pop();if(l){s.a=Math.max(0,s.a-l[0]);s.c=Math.max(0,s.c-l[1])}}
 function toast(s,m){last=s.id;var t=$("toast");t.innerHTML='<span>'+esc(m)+'</span><button type="button" id="tu">Undo</button>';t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},4000)}
@@ -363,7 +373,17 @@ $("form").addEventListener("submit",function(ev){
   $("dlg").close();save();render();
 });
 
-/* Search, sort, theme and portable data tools */
+/* Bulk attendance actions use the same undo history as individual marks */
+function markAll(present){
+  if(!S.length){alert("Add a subject first.");return}
+  var action=present?"present":"absent";
+  if(!confirm("Mark "+action+" for all "+S.length+" subjects ("+H+" hour"+(H===1?"":"s")+" each)?"))return;
+  S.forEach(function(s){s.a+=present?H:0;s.c+=H;s.u.push([present?H:0,H]);if(s.u.length>50)s.u.shift()});
+  save();render();var t=$("toast");t.textContent="All subjects marked "+action+".";t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},3500);
+}
+$("allPresent").addEventListener("click",function(){markAll(true)});
+$("allAbsent").addEventListener("click",function(){markAll(false)});
+\n/* Search, sort, theme and portable data tools */
 $("search").addEventListener("input",render);$("sort").addEventListener("change",render);
 function applyTheme(mode){document.body.setAttribute("data-theme",mode);$("theme").textContent=mode==="dark"?"☀ Light":"☾ Dark";try{localStorage.setItem("attendance-theme",mode)}catch(e){}}
 var savedTheme="light";try{savedTheme=localStorage.getItem("attendance-theme")||"light"}catch(e){}applyTheme(savedTheme==="dark"?"dark":"light");
@@ -371,9 +391,9 @@ $("theme").addEventListener("click",function(){applyTheme(document.body.getAttri
 function downloadFile(name,type,data){var blob=new Blob([data],{type:type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000)}
 function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 $("csv").addEventListener("click",function(){var rows=[["Subject","Attended hours","Total hours","Attendance %","Target %","Status"]];S.forEach(function(s){rows.push([s.name,s.a,s.c,pc(s.a,s.c),s.t,status(s).low?"Below target":status(s).k==="warn"?"At target":"On track"])});downloadFile("attendance-report.csv","text/csv;charset=utf-8",rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n"))});
-$("backup").addEventListener("click",function(){downloadFile("attendance-backup.json","application/json",JSON.stringify({version:1,exportedAt:new Date().toISOString(),subjects:S.map(function(s){return{id:s.id,name:s.name,t:s.t,a:s.a,c:s.c}})},null,2))});
+$("backup").addEventListener("click",function(){downloadFile("attendance-backup.json","application/json",JSON.stringify({version:1,exportedAt:new Date().toISOString(),subjects:S.map(function(s){return{id:s.id,name:s.name,t:s.t,a:s.a,c:s.c,u:s.u}})},null,2))});
 $("restore").addEventListener("click",function(){$("restoreFile").click()});
-$("restoreFile").addEventListener("change",function(){var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(String(reader.result||"")),items=Array.isArray(data)?data:data.subjects;if(!Array.isArray(items))throw Error("Invalid backup");var imported=items.map(function(s){var name=String(s.name||"").trim(),t=Number(s.t),a=Number(s.a),c=Number(s.c);if(!name||name.length>60||!Number.isInteger(t)||t<1||t>100||!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>c||c>100000)throw Error("Invalid subject");return{id:uid(),name:name,t:t,a:a,c:c,u:[]}});if(!confirm("Replace your current "+S.length+" subjects with "+imported.length+" imported subjects?"))return;S=imported;pd=null;save();render();alert("Backup imported successfully.")}catch(e){alert("Import failed. Choose a valid Attendance JSON backup.")}finally{$("restoreFile").value=""}};reader.onerror=function(){alert("Could not read that file.");$("restoreFile").value=""};reader.readAsText(file)});
+$("restoreFile").addEventListener("change",function(){var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(String(reader.result||"")),items=Array.isArray(data)?data:data.subjects;if(!Array.isArray(items))throw Error("Invalid backup");var imported=items.map(function(s){var name=String(s.name||"").trim(),t=Number(s.t),a=Number(s.a),c=Number(s.c);if(!name||name.length>60||!Number.isInteger(t)||t<1||t>100||!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>c||c>100000)throw Error("Invalid subject");return{id:uid(),name:name,t:t,a:a,c:c,u:Array.isArray(s.u)?s.u:[]}});if(!confirm("Replace your current "+S.length+" subjects with "+imported.length+" imported subjects?"))return;S=imported;pd=null;save();render();alert("Backup imported successfully.")}catch(e){alert("Import failed. Choose a valid Attendance JSON backup.")}finally{$("restoreFile").value=""}};reader.onerror=function(){alert("Could not read that file.");$("restoreFile").value=""};reader.readAsText(file)});
 
 load();try{H=int(localStorage.getItem(HK),1,12,1)}catch(e){}setH(H);
 })();

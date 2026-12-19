@@ -186,6 +186,34 @@ dialog h2{font-family:"Pixelify Sans",monospace}
  .stat b{font-size:24px}
 }
 
+/* Dashboard tools and consistent accessible palette */
+:root{--grass:#568b38;--grass-dark:#365f27;--sky:#b8e2f7;--cream:#fffaf0;--earth:#9b6944;--danger:#a83f32}
+.tools{display:grid;grid-template-columns:minmax(150px,1fr) auto;gap:12px;align-items:center;margin:8px 0 20px;padding:14px;background:#f3eedf;border:1px solid #dfd1b7;border-radius:14px}
+.searchbox{display:flex;align-items:center;gap:8px;background:#fffdf7;border:1px solid #cdbb9d;border-radius:9px;padding:0 10px;color:#655b4d}
+.searchbox input{border:0;box-shadow:none!important;background:transparent;padding:10px 2px;font-size:14px}
+.tools select{font:600 12px "Space Mono",monospace;color:#40372c;background:#fffdf7;border:1px solid #cdbb9d;border-radius:9px;padding:11px;max-width:100%}
+.tool-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.tool-btn{flex:1;min-width:85px;padding:10px 12px;background:#fffdf7;color:#40372c;border:1px solid #c5b391;border-radius:8px;font:700 10px "Space Mono",monospace;box-shadow:0 2px 0 #d8c8ad}
+.tool-btn:hover:not(:disabled){background:#e7f0df;border-color:#568b38;box-shadow:0 3px 0 #b7c99e}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #397ca8;outline-offset:3px}
+.pb,.pri,.cta,.fab{background:#568b38;border-color:#365f27;color:#fff}
+.ab{background:#f4ded5;border-color:#b86c55;color:#633d31}
+.tabl{background:#f3e7cc;color:#55452f!important}
+.card:nth-child(4n+2) .tabl{background:#dcebd0;color:#304b26!important}
+.card:nth-child(4n+3) .tabl{background:#f7e0d5;color:#693f31!important}
+.card:nth-child(4n+4) .tabl{background:#dcecf7;color:#294b60!important}
+.stat:nth-child(1),.stat:nth-child(2),.stat:nth-child(3){background:#fffdf7;color:#40372c}
+.stat:nth-child(1){border-color:#b38a3d}.stat:nth-child(2){border-color:#bd7960}.stat:nth-child(3){border-color:#568b38}
+.msg.ok{--c:#477d30}.msg.warn{--c:#94601c}.msg.bad{--c:#a83f32}.msg.none{--c:#71695e}
+body[data-theme="dark"]{background:#1f2b27;color:#eee8da}
+body[data-theme="dark"] main,body[data-theme="dark"] .card,body[data-theme="dark"] .empty,body[data-theme="dark"] .stat,body[data-theme="dark"] .tools{background:#283a30;color:#eee8da;border-color:#61765a}
+body[data-theme="dark"] .nav{background:#283a30;border-color:#61765a}
+body[data-theme="dark"] .hero{background:linear-gradient(90deg,rgba(40,58,48,.97),rgba(40,58,48,.8) 55%,rgba(40,58,48,.1)),linear-gradient(180deg,#45677a 0%,#6c8790 65%,#416d2d 65%,#365f27 100%)}
+body[data-theme="dark"] h1,body[data-theme="dark"] .hello,body[data-theme="dark"] .ovl,body[data-theme="dark"] .name,body[data-theme="dark"] .mu{color:#eee8da}
+body[data-theme="dark"] .tabl{background:#536c43;color:#fff!important}
+body[data-theme="dark"] .searchbox,body[data-theme="dark"] .tools select,body[data-theme="dark"] .tool-btn,body[data-theme="dark"] input,body[data-theme="dark"] dialog{background:#26352d;color:#eee8da;border-color:#71865e}
+body[data-theme="dark"] .pb{background:#568b38;color:#fff}body[data-theme="dark"] .ab{background:#754c42;color:#fff}
+@media(max-width:640px){.tools{grid-template-columns:1fr;gap:9px;padding:11px}.tools select{width:100%}.tool-btn{min-width:calc(50% - 6px)}}
 </style>
 </head>
 <body>
@@ -206,7 +234,10 @@ dialog h2{font-family:"Pixelify Sans",monospace}
   <span class="mu hw hwh" style="font-size:17px">Set the hours, then tap Present or Absent.</span>
 </div>
 
-<section class="grid" id="list" aria-live="polite"></section>
+<section class="tools" aria-label="Attendance tools">
+<label class="searchbox">⌕ <input id="search" type="search" placeholder="Search subjects…" aria-label="Search subjects"></label>
+<select id="sort" aria-label="Sort subjects"><option value="name">Sort: Name</option><option value="attendance">Sort: Lowest attendance</option><option value="risk">Sort: Needs attention</option><option value="recent">Sort: Recently added</option></select>
+<div class="tool-actions"><button class="tool-btn" id="theme" type="button">☾ Dark</button><button class="tool-btn" id="csv" type="button">↓ CSV</button><button class="tool-btn" id="backup" type="button">↓ Backup</button><button class="tool-btn" id="restore" type="button">↑ Import</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></section><section class="grid" id="list" aria-live="polite"></section>
 <p class="mu hw" style="font-size:16px">Saved in this browser only.</p>
 </main>
 
@@ -277,7 +308,15 @@ function render(){
   var A=0,C=0,low=0;
   S.forEach(function(s){A+=s.a;C+=s.c;if(status(s).low)low++});
   $("ov").textContent=pc(A,C)+"%";$("sn").textContent=S.length;$("sl").textContent=low;$("sh").textContent=C;
-  $("list").innerHTML=S.length?S.map(card).join(""):'<div class="empty"><b>No subjects yet</b><br>Tap “+ Add subject” to start tracking.</div>';
+  var q=($("search")&&$("search").value||"").trim().toLowerCase(),mode=$("sort")?$("sort").value:"name";
+  var view=S.filter(function(s){return s.name.toLowerCase().indexOf(q)!==-1;}).slice();
+  view.sort(function(a,b){
+    if(mode==="attendance")return (a.c?a.a/a.c:0)-(b.c?b.a/b.c:0);
+    if(mode==="risk")return Number(status(b).low)-Number(status(a).low)||(a.c?a.a/a.c:0)-(b.c?b.a/b.c:0);
+    if(mode==="recent")return S.indexOf(b)-S.indexOf(a);
+    return a.name.localeCompare(b.name);
+  });
+  $("list").innerHTML=view.length?view.map(function(s){return card(s,S.indexOf(s))}).join(""):(S.length?'<div class="empty"><b>No matching subjects</b><br>Try another search.</div>':'<div class="empty"><b>No subjects yet</b><br>Tap “+ Add subject” to start tracking.</div>');
 }
 
 $("list").addEventListener("click",function(ev){
@@ -323,6 +362,18 @@ $("form").addEventListener("submit",function(ev){
   else S.push({id:uid(),name:name,t:t,a:a,c:c,u:[]});
   $("dlg").close();save();render();
 });
+
+/* Search, sort, theme and portable data tools */
+$("search").addEventListener("input",render);$("sort").addEventListener("change",render);
+function applyTheme(mode){document.body.setAttribute("data-theme",mode);$("theme").textContent=mode==="dark"?"☀ Light":"☾ Dark";try{localStorage.setItem("attendance-theme",mode)}catch(e){}}
+var savedTheme="light";try{savedTheme=localStorage.getItem("attendance-theme")||"light"}catch(e){}applyTheme(savedTheme==="dark"?"dark":"light");
+$("theme").addEventListener("click",function(){applyTheme(document.body.getAttribute("data-theme")==="dark"?"light":"dark")});
+function downloadFile(name,type,data){var blob=new Blob([data],{type:type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000)}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+$("csv").addEventListener("click",function(){var rows=[["Subject","Attended hours","Total hours","Attendance %","Target %","Status"]];S.forEach(function(s){rows.push([s.name,s.a,s.c,pc(s.a,s.c),s.t,status(s).low?"Below target":status(s).k==="warn"?"At target":"On track"])});downloadFile("attendance-report.csv","text/csv;charset=utf-8",rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n"))});
+$("backup").addEventListener("click",function(){downloadFile("attendance-backup.json","application/json",JSON.stringify({version:1,exportedAt:new Date().toISOString(),subjects:S.map(function(s){return{id:s.id,name:s.name,t:s.t,a:s.a,c:s.c}})},null,2))});
+$("restore").addEventListener("click",function(){$("restoreFile").click()});
+$("restoreFile").addEventListener("change",function(){var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(String(reader.result||"")),items=Array.isArray(data)?data:data.subjects;if(!Array.isArray(items))throw Error("Invalid backup");var imported=items.map(function(s){var name=String(s.name||"").trim(),t=Number(s.t),a=Number(s.a),c=Number(s.c);if(!name||name.length>60||!Number.isInteger(t)||t<1||t>100||!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>c||c>100000)throw Error("Invalid subject");return{id:uid(),name:name,t:t,a:a,c:c,u:[]}});if(!confirm("Replace your current "+S.length+" subjects with "+imported.length+" imported subjects?"))return;S=imported;pd=null;save();render();alert("Backup imported successfully.")}catch(e){alert("Import failed. Choose a valid Attendance JSON backup.")}finally{$("restoreFile").value=""}};reader.onerror=function(){alert("Could not read that file.");$("restoreFile").value=""};reader.readAsText(file)});
 
 load();try{H=int(localStorage.getItem(HK),1,12,1)}catch(e){}setH(H);
 })();

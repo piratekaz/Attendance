@@ -224,6 +224,84 @@ body[data-theme="dark"] .goal-track{background:#4b5d4a;border-color:#71865e}body
 body[data-theme="dark"] .stat{background:#34483a!important;color:#f0eee5!important}body[data-theme="dark"] .stat .l{color:#c1c9bd}
 body[data-theme="dark"] .msg{background:rgba(255,255,255,.07)}body[data-theme="dark"] .ring .rt{fill:#f0eee5}
 @media(max-width:640px){.bulk{width:100%}.bulk .tool-btn{flex:1;min-width:0}.bar{align-items:flex-start}.step{max-width:100%}}
+
+/* Unified color system: one palette per theme, no conflicting hard-coded colors */
+:root{
+ --bg:#dceef7;--paper:#fffaf0;--sf:#fffdf7;--tx:#302b25;--mu:#71695e;--bd:#b9a98f;
+ --grass:#568b38;--grass-dark:#365f27;--accent:#397ca8;--accent-soft:#dcecf7;
+ --pink:#f2d7ce;--yellow:#f3e7bd;--blue:#dcecf7;--green-soft:#dcebd0;
+ --track:#e7dfcf;--ok:#477d30;--warn:#94601c;--bad:#a83f32;--none:#71695e;
+ color-scheme:light;
+}
+body{background-color:var(--bg);color:var(--tx)}
+main{background-color:var(--paper);border-color:var(--sf)}
+.nav{background:var(--paper);border-color:var(--bd)}
+.dot{background:var(--grass)}
+.tab-h{color:var(--tx)}
+.hero{background:linear-gradient(90deg,color-mix(in srgb,var(--paper) 97%,transparent),color-mix(in srgb,var(--paper) 82%,transparent) 55%,transparent),linear-gradient(180deg,#a7d8f5 0%,#d7ecf7 65%,#86b85a 65%,#6b9f42 100%)}
+h1,.name,.ovl,.hello{color:var(--tx)}
+.p1,.pb,.pri,.cta,.fab{background:var(--grass);color:#fff;border-color:var(--grass-dark)}
+.p2{background:var(--yellow);color:var(--tx)}
+.tag{background:var(--green-soft);color:var(--tx)}
+.stat,.stat:nth-child(1),.stat:nth-child(2),.stat:nth-child(3){background:var(--sf);color:var(--tx);border-color:var(--bd)}
+.stat:nth-child(1){border-bottom:4px solid #c69b42}.stat:nth-child(2){border-bottom:4px solid #bd7960}.stat:nth-child(3){border-bottom:4px solid var(--grass)}
+.step{background:var(--sf);border-color:var(--bd)}
+.step button{background:var(--grass);color:#fff}
+.card{background:var(--sf);border-color:var(--bd);box-shadow:0 5px 0 color-mix(in srgb,var(--bd) 65%,transparent)}
+.tabl,.card:nth-child(4n+2) .tabl,.card:nth-child(4n+3) .tabl,.card:nth-child(4n+4) .tabl{background:var(--yellow);color:var(--tx)!important;border-color:var(--bd)}
+.card:nth-child(4n+2) .tabl{background:var(--green-soft)}
+.card:nth-child(4n+3) .tabl{background:var(--pink)}
+.card:nth-child(4n+4) .tabl{background:var(--blue)}
+.trk{stroke:var(--track)}.tick{stroke:var(--tx)}.rt{fill:var(--tx)}
+.msg.ok{--c:var(--ok)}.msg.warn{--c:var(--warn)}.msg.bad{--c:var(--bad)}.msg.none{--c:var(--none)}
+.goal-track{background:var(--track);border-color:var(--bd)}
+.goal-track span{background:var(--grass)}
+.goal-label,.goal-label b{color:var(--mu)}
+.tools{background:color-mix(in srgb,var(--sf) 88%,var(--paper));border-color:var(--bd)}
+.searchbox, input, .tools select, .tool-btn{background:var(--sf);color:var(--tx);border-color:var(--bd)}
+.tool-btn{box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 65%,transparent)}
+.ab{background:var(--pink);border-color:#bd7960;color:#633d31}
+button{background:var(--sf);color:var(--tx);border-color:var(--bd)}
+.empty{background:var(--sf);border-color:var(--bd);color:var(--mu)}
+dialog{background:var(--paper);color:var(--tx);border-color:var(--bd)}
+.toast{background:var(--tx);color:var(--paper)}
+.toast button{background:var(--yellow);color:var(--tx)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--accent)}
+body[data-theme="dark"]{
+ --bg:#17241f;--paper:#202f28;--sf:#293b31;--tx:#f3efe4;--mu:#c0cabb;--bd:#607765;
+ --grass:#83b968;--grass-dark:#456d35;--accent:#91c9ec;--accent-soft:#304c5b;
+ --pink:#68483f;--yellow:#5b5235;--blue:#304c5b;--green-soft:#344c35;
+ --track:#46594a;--ok:#a9dc8d;--warn:#f2c875;--bad:#ff9b8e;--none:#c0cabb;
+ color-scheme:dark;
+}
+body[data-theme="dark"]{background-color:var(--bg);color:var(--tx)}
+body[data-theme="dark"] main,body[data-theme="dark"] .nav,body[data-theme="dark"] .card,
+body[data-theme="dark"] .empty,body[data-theme="dark"] .stat,body[data-theme="dark"] .tools,
+body[data-theme="dark"] .step,body[data-theme="dark"] dialog{background-color:var(--paper);color:var(--tx);border-color:var(--bd)}
+body[data-theme="dark"] .card,body[data-theme="dark"] .stat{background-color:var(--sf)}
+body[data-theme="dark"] .hero{background:linear-gradient(90deg,color-mix(in srgb,var(--paper) 98%,transparent),color-mix(in srgb,var(--paper) 86%,transparent) 58%,transparent),linear-gradient(180deg,#294554 0%,#3b5960 65%,#365f27 65%,#294a25 100%)}
+body[data-theme="dark"] h1,body[data-theme="dark"] .name,body[data-theme="dark"] .ovl,
+body[data-theme="dark"] .hello,body[data-theme="dark"] .mu,body[data-theme="dark"] .goal-label,
+body[data-theme="dark"] .goal-label b{color:var(--tx)}
+body[data-theme="dark"] .tabl,body[data-theme="dark"] .card:nth-child(4n+2) .tabl,
+body[data-theme="dark"] .card:nth-child(4n+3) .tabl,body[data-theme="dark"] .card:nth-child(4n+4) .tabl{
+ background:var(--yellow);color:var(--tx)!important;border-color:var(--bd)}
+body[data-theme="dark"] .card:nth-child(4n+2) .tabl{background:var(--green-soft)}
+body[data-theme="dark"] .card:nth-child(4n+3) .tabl{background:var(--pink)}
+body[data-theme="dark"] .card:nth-child(4n+4) .tabl{background:var(--blue)}
+body[data-theme="dark"] .stat,body[data-theme="dark"] .stat:nth-child(1),
+body[data-theme="dark"] .stat:nth-child(2),body[data-theme="dark"] .stat:nth-child(3){background:var(--sf)!important;color:var(--tx)!important;border-color:var(--bd)}
+body[data-theme="dark"] .searchbox,body[data-theme="dark"] input,
+body[data-theme="dark"] .tools select,body[data-theme="dark"] .tool-btn,
+body[data-theme="dark"] button{background:var(--sf);color:var(--tx);border-color:var(--bd)}
+body[data-theme="dark"] .pb,body[data-theme="dark"] .pri,body[data-theme="dark"] .cta,
+body[data-theme="dark"] .fab,body[data-theme="dark"] .step button{background:var(--grass);color:#17241f;border-color:var(--grass-dark)}
+body[data-theme="dark"] .ab{background:var(--pink);color:var(--tx);border-color:var(--bd)}
+body[data-theme="dark"] .msg{background:color-mix(in srgb,var(--c) 16%,var(--sf))}
+body[data-theme="dark"] .ring .rt{fill:var(--tx)}
+body[data-theme="dark"] .toast{background:#101914;color:#f3efe4}
+body[data-theme="dark"] .toast button{background:var(--yellow);color:var(--tx)}
+
 </style>
 </head>
 <body>

@@ -144,7 +144,6 @@ h1{font:700 clamp(42px,9vw,76px)/.98 "Pixelify Sans",monospace;color:#302b25;tex
 .stat:nth-child(1),.stat:nth-child(2),.stat:nth-child(3){background:#fffdf7;color:var(--ink);transform:none}
 .stat .l{font-size:9px;color:var(--mu)}
 .stat b{font:700 28px "Pixelify Sans",monospace}
-.bar{margin:26px 0 20px}
 
 .grid{gap:22px 18px}
 .card{border:2px solid #d8c8ad;border-radius:14px;padding:0 16px 16px;box-shadow:0 5px 0 #ddcfb7;background:var(--sf);transform:none!important}
@@ -231,8 +230,7 @@ body[data-theme="dark"]{
 }
 body[data-theme="dark"]{background-color:var(--bg);color:var(--tx)}
 body[data-theme="dark"] main,body[data-theme="dark"] .nav,body[data-theme="dark"] .card,
-body[data-theme="dark"] .empty,body[data-theme="dark"] .stat,body[data-theme="dark"] .tools,
-body[data-theme="dark"] dialog{background-color:var(--paper);color:var(--tx);border-color:var(--bd)}
+body[data-theme="dark"] .empty,body[data-theme="dark"] .stat,body[data-theme="dark"] dialog{background-color:var(--paper);color:var(--tx);border-color:var(--bd)}
 body[data-theme="dark"] .card,body[data-theme="dark"] .stat{background-color:var(--sf)}
 body[data-theme="dark"] .hero{background:linear-gradient(90deg,color-mix(in srgb,var(--paper) 98%,transparent),color-mix(in srgb,var(--paper) 86%,transparent) 58%,transparent),linear-gradient(180deg,#294554 0%,#3b5960 65%,#365f27 65%,#294a25 100%)}
 body[data-theme="dark"] h1,body[data-theme="dark"] .name,body[data-theme="dark"] .ovl,
@@ -246,7 +244,7 @@ body[data-theme="dark"] .card:nth-child(4n+3) .tabl{background:var(--pink)}
 body[data-theme="dark"] .card:nth-child(4n+4) .tabl{background:var(--blue)}
 body[data-theme="dark"] .stat,body[data-theme="dark"] .stat:nth-child(1),
 body[data-theme="dark"] .stat:nth-child(2),body[data-theme="dark"] .stat:nth-child(3){background:var(--sf)!important;color:var(--tx)!important;border-color:var(--bd)}
-body[data-theme="dark"] .searchbox,body[data-theme="dark"] input,
+body[data-theme="dark"] body[data-theme="dark"] input,
 body[data-theme="dark"] body[data-theme="dark"] 
 body[data-theme="dark"] button{background:var(--sf);color:var(--tx);border-color:var(--bd)}
 body[data-theme="dark"] .pb,body[data-theme="dark"] .pri,body[data-theme="dark"] .cta,
@@ -275,11 +273,11 @@ body[data-theme="dark"] .mark-actions .selected{outline-color:var(--grass)}
 .hero{isolation:isolate}.hero>*{position:relative;z-index:1}
 .stat{transition:transform .18s ease,box-shadow .18s ease}.stat:hover{transform:translateY(-3px)}
 .card{min-width:0;transition:transform .18s ease,box-shadow .18s ease}.card:focus-within{outline:3px solid var(--accent);outline-offset:3px}
-.name{overflow-wrap:anywhere}.searchbox:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.name{overflow-wrap:anywhere}
 .cta,.pri,.pb,.ab{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .empty{padding:clamp(28px,6vw,52px) 16px}.toast{width:max-content;max-width:min(92vw,520px);border-radius:12px}
-@media(max-width:640px){body{padding:8px 6px 24px}main{padding-inline:12px}.hero{min-height:270px;padding:34px 16px 22px}.hero:after{width:42%;height:30%;opacity:.24}.big{font-size:clamp(48px,15vw,72px)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.stat{min-width:0;padding:10px 8px}.stat b{font-size:clamp(20px,6vw,26px)}.stat .l{font-size:8px;letter-spacing:.02em}.bar{gap:10px}.card{padding-bottom:13px}.head{gap:10px}.ring{width:70px;height:70px}.name{font-size:16px}.pb,.ab{padding:11px 8px;font-size:10px}}
+@media(max-width:640px){body{padding:8px 6px 24px}main{padding-inline:12px}.hero{min-height:270px;padding:34px 16px 22px}.hero:after{width:42%;height:30%;opacity:.24}.big{font-size:clamp(48px,15vw,72px)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.stat{min-width:0;padding:10px 8px}.stat b{font-size:clamp(20px,6vw,26px)}.stat .l{font-size:8px;letter-spacing:.02em}.card{padding-bottom:13px}.head{gap:10px}.ring{width:70px;height:70px}.name{font-size:16px}.pb,.ab{padding:11px 8px;font-size:10px}}
 @media(hover:none){.card:hover,.stat:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.card,.stat,button{transition:none!important}}
 </style>

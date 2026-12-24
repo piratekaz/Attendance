@@ -424,7 +424,7 @@ function render(){
   S.forEach(function(s){A+=s.a;C+=s.c;if(status(s).low)low++});
   $("ov").textContent=pc(A,C)+"%";$("sn").textContent=S.length;$("sl").textContent=low;$("sh").textContent=C;
   var view=S.slice();
-  $("list").innerHTML=view.length?view.map(function(s){return card(s,S.indexOf(s))}).join(""):(S.length?'<div class="empty"><b>No matching subjects</b><br>Try another search.</div>':'<div class="empty"><b>No subjects yet</b><br>Tap “+ Add subject” to start tracking.</div>');
+  $("list").innerHTML=view.length?view.map(function(s){return card(s,S.indexOf(s))}).join(""):(S.length?'<div class="empty"><b>No subjects yet</b><br>Tap “+ Add subject” to start tracking.</div>':'<div class="empty"><b>No subjects yet</b><br>Tap “+ Add subject” to start tracking.</div>');
 }
 
 $("list").addEventListener("click",function(ev){

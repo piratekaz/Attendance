@@ -371,7 +371,8 @@ function load(){
     var d=JSON.parse(localStorage.getItem(K)||"[]");if(!Array.isArray(d))d=[];
     S=d.filter(function(s){return s&&typeof s.name==="string"&&s.name.trim()}).map(function(s){
       var c=int(s.c,0,1e5,0),a=Math.min(int(s.a,0,1e5,0),c);
-      var hist=Array.isArray(s.u)?s.u.filter(function(x){return Array.isArray(x)&&x.length===2&&Number.isInteger(x[0])&&Number.isInteger(x[1])&&x[0]>=0&&x[1]>=0&&x[0]<=x[1]}).slice(-50):[];\n      return{id:String(s.id||uid()),name:s.name.trim().slice(0,60),t:int(s.t,1,100,75),a:a,c:c,u:hist};
+      var hist=Array.isArray(s.u)?s.u.filter(function(x){return Array.isArray(x)&&x.length===2&&Number.isInteger(x[0])&&Number.isInteger(x[1])&&x[0]>=0&&x[1]>=0&&x[0]<=x[1]}).slice(-50):[];
+      return{id:String(s.id||uid()),name:s.name.trim().slice(0,60),t:int(s.t,1,100,75),a:a,c:c,u:hist};
     });
   }catch(e){S=[]}
 }
@@ -400,7 +401,8 @@ function card(s,i){
     +'<line class="tick" x1="42" y1="1" x2="42" y2="11" stroke-width="2.5" stroke-linecap="round" transform="rotate('+(s.t*3.6)+' 42 42)"/>'
     +'<text class="rt" x="42" y="47" text-anchor="middle">'+pc(s.a,s.c)+'%</text></svg>'
     +'<div><div class="name">'+esc(s.name)+'</div><div class="mu">'+s.a+' of '+s.c+' hours · target '+s.t+'%</div></div></div>'
-    +'<div class="msg '+st.k+'">'+esc(st.m)+'</div>'\n    +'<div class="goal"><div class="goal-label"><span>Target progress</span><b>'+(s.c?Math.min(100,Math.floor((s.a/s.c*100)/s.t*100)):0)+'%</b></div><div class="goal-track"><span style="width:'+(s.c?Math.min(100,(s.a/s.c*100)/s.t*100):0)+'%"></span></div></div>'
+    +'<div class="msg '+st.k+'">'+esc(st.m)+'</div>'
+    +'<div class="goal"><div class="goal-label"><span>Target progress</span><b>'+(s.c?Math.min(100,Math.floor((s.a/s.c*100)/s.t*100)):0)+'%</b></div><div class="goal-track"><span style="width:'+(s.c?Math.min(100,(s.a/s.c*100)/s.t*100):0)+'%"></span></div></div>'
     +'<div class="row"><button class="pb" data-x="P">Present · '+H+'h</button><button class="ab" data-x="A">Absent · '+H+'h</button></div>'
     +'<div class="foot"><button class="sm" data-x="undo"'+(s.u.length?"":" disabled")+'>Undo</button><span class="row"><button class="sm" data-x="edit">Edit</button>'+del+'</span></div></article>';
 }

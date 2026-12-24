@@ -346,12 +346,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
 <div class="bar">
   <div class="step"><button class="ic" id="hm" type="button" aria-label="Fewer hours">−</button><span id="hl">1 hour per mark</span><button class="ic" id="hp" type="button" aria-label="More hours">+</button></div>
-  <span class="mu hw hwh" style="font-size:17px">Set hours, then mark attendance.</span><div class="bulk"><button class="tool-btn" id="allPresent" type="button">✓ All present</button><button class="tool-btn" id="allAbsent" type="button">× All absent</button></div>
+  <span class="mu hw hwh" style="font-size:17px">Set hours, then mark attendance.</span>
 </div>
 
-<section class="tools" aria-label="Subject tools">
-<label class="searchbox">⌕ <input id="search" type="search" placeholder="Search subjects…" aria-label="Search subjects"></label>
-<select id="sort" aria-label="Sort subjects"><option value="name">Sort: Name</option><option value="attendance">Sort: Lowest attendance</option><option value="risk">Sort: Needs attention</option><option value="recent">Sort: Recently added</option></select></section><section class="grid" id="list" aria-live="polite"></section>
+<section class="grid" id="list" aria-live="polite"></section>
 <p class="mu hw" style="font-size:16px">Saved in this browser only.</p>
 </main>
 
@@ -425,14 +423,7 @@ function render(){
   var A=0,C=0,low=0;
   S.forEach(function(s){A+=s.a;C+=s.c;if(status(s).low)low++});
   $("ov").textContent=pc(A,C)+"%";$("sn").textContent=S.length;$("sl").textContent=low;$("sh").textContent=C;
-  var q=($("search")&&$("search").value||"").trim().toLowerCase(),mode=$("sort")?$("sort").value:"name";
-  var view=S.filter(function(s){return s.name.toLowerCase().indexOf(q)!==-1;}).slice();
-  view.sort(function(a,b){
-    if(mode==="attendance")return (a.c?a.a/a.c:0)-(b.c?b.a/b.c:0);
-    if(mode==="risk")return Number(status(b).low)-Number(status(a).low)||(a.c?a.a/a.c:0)-(b.c?b.a/b.c:0);
-    if(mode==="recent")return S.indexOf(b)-S.indexOf(a);
-    return a.name.localeCompare(b.name);
-  });
+  var view=S.slice();
   $("list").innerHTML=view.length?view.map(function(s){return card(s,S.indexOf(s))}).join(""):(S.length?'<div class="empty"><b>No matching subjects</b><br>Try another search.</div>':'<div class="empty"><b>No subjects yet</b><br>Tap “+ Add subject” to start tracking.</div>');
 }
 
@@ -464,13 +455,7 @@ function showToast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeo
 function toast(s,m){last=s.id;var t=$("toast");t.innerHTML='<span>'+esc(m)+'</span><button type="button" id="tu">Undo</button>';t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;last=null},4000)}
 $("toast").addEventListener("click",function(ev){
   if(!ev.target.closest("#tu"))return;
-  if(last==="__bulk__"){
-    lastBulk.forEach(function(item){
-      var s=null;S.forEach(function(z){if(z.id===item.id)s=z});
-      if(s){s.a=Math.max(0,s.a-item.delta);s.c=Math.max(0,s.c-item.hours);var h=s.u[s.u.length-1];if(h&&h[0]===item.delta&&h[1]===item.hours)s.u.pop()}
-    });
-    lastBulk=[];
-  }else{
+  {
     var s=null;S.forEach(function(z){if(z.id===last)s=z});
     if(s)undoFor(s);
   }
@@ -501,26 +486,6 @@ $("form").addEventListener("submit",function(ev){
   $("dlg").close();save();render();
 });
 
-/* Bulk attendance actions use the same undo history as individual marks */
-var lastBulk=[];
-function markAll(present){
-  if(!S.length){showToast("Add a subject first.");return}
-  var action=present?"present":"absent";
-  if(!confirm("Mark "+action+" for all "+S.length+" subjects ("+H+" hour"+(H===1?"":"s")+" each)?"))return;
-  lastBulk=[];
-  S.forEach(function(s){
-    lastBulk.push({id:s.id,delta:present?H:0,hours:H});
-    s.a+=present?H:0;s.c+=H;s.u.push([present?H:0,H]);if(s.u.length>50)s.u.shift();
-  });
-  save();render();last="__bulk__";
-  var t=$("toast");t.innerHTML='<span>All subjects marked '+action+'.</span><button type="button" id="tu">Undo</button>';
-  t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;last=null;lastBulk=[]},5000);
-}
-$("allPresent").addEventListener("click",function(){markAll(true)});
-$("allAbsent").addEventListener("click",function(){markAll(false)});
-
-/* Search, sort, theme and portable data tools */
-$("search").addEventListener("input",render);$("sort").addEventListener("change",render);
 load();try{H=int(localStorage.getItem(HK),1,12,1)}catch(e){}setH(H);
 })();
 </script>

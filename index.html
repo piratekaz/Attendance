@@ -344,11 +344,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="stats"><div class="stat"><span class="l">Subjects</span><b id="sn">0</b></div><div class="stat"><span class="l">Below target</span><b id="sl">0</b></div><div class="stat"><span class="l">Hours held</span><b id="sh">0</b></div></div>
 </section>
 
-<div class="bar">
-  <div class="step"><button class="ic" id="hm" type="button" aria-label="Fewer hours">−</button><span id="hl">1h</span><button class="ic" id="hp" type="button" aria-label="More hours">+</button></div>
-  <span class="mu hw hwh" style="font-size:17px">Set hours, then mark attendance.</span>
-</div>
-
 <section class="grid" id="list" aria-live="polite"></section>
 <p class="mu hw" style="font-size:16px">Saved in this browser only.</p>
 </main>
@@ -369,7 +364,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <script>
 (function(){
 "use strict";
-var K="attendance-v3",HK="attendance-h",CIRC=226.19,S=[],pd=null,ed=null,H=1,tt=null,last=null,pending={};
+var K="attendance-v3",CIRC=226.19,S=[],pd=null,ed=null,tt=null,last=null,pending={};
 var $=function(i){return document.getElementById(i)};
 function int(v,lo,hi,d){var n=Math.floor(Number(v));return isFinite(n)?Math.min(hi,Math.max(lo,n)):d}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -448,8 +443,6 @@ $("list").addEventListener("click",function(ev){
   else if(x==="delc"){delete pending[id];S=S.filter(function(z){return z!==s})}
   save();render();
 });
-function setH(n){H=int(n,1,12,1);$("hl").textContent=H+"h";$("hm").disabled=H<=1;$("hp").disabled=H>=12;try{localStorage.setItem(HK,H)}catch(e){}render()}
-function step(d){setH(H+d)}
 function undoFor(s){var l=s.u.pop();if(l){s.a=Math.max(0,s.a-l[0]);s.c=Math.max(0,s.c-l[1])}}
 function showToast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},3500)}
 function toast(s,m){last=s.id;var t=$("toast");t.innerHTML='<span>'+esc(m)+'</span><button type="button" id="tu">Undo</button>';t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;last=null},4000)}
@@ -461,8 +454,6 @@ $("toast").addEventListener("click",function(ev){
   }
   save();render();last=null;$("toast").hidden=true;clearTimeout(tt);
 });
-$("hm").onclick=function(){step(-1)};$("hp").onclick=function(){step(1)};
-
 function openDlg(s){
   ed=s?s.id:null;$("dt").textContent=s?"Edit subject":"Add subject";
   $("n").value=s?s.name:"";$("t").value=s?s.t:75;$("a").value=s?s.a:0;$("c").value=s?s.c:0;$("err").textContent="";
@@ -486,7 +477,7 @@ $("form").addEventListener("submit",function(ev){
   $("dlg").close();save();render();
 });
 
-load();try{H=int(localStorage.getItem(HK),1,12,1)}catch(e){}setH(H);
+load();render();
 })();
 </script>
 </body>

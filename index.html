@@ -497,7 +497,8 @@ function markAll(present){
 }
 $("allPresent").addEventListener("click",function(){markAll(true)});
 $("allAbsent").addEventListener("click",function(){markAll(false)});
-\n/* Search, sort, theme and portable data tools */
+
+/* Search, sort, theme and portable data tools */
 $("search").addEventListener("input",render);$("sort").addEventListener("change",render);
 function applyTheme(mode){document.body.setAttribute("data-theme",mode);$("theme").textContent=mode==="dark"?"☀ Light":"☾ Dark";try{localStorage.setItem("attendance-theme",mode)}catch(e){}}
 var savedTheme="light";try{savedTheme=localStorage.getItem("attendance-theme")||"light"}catch(e){}applyTheme(savedTheme==="dark"?"dark":"light");

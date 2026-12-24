@@ -44,10 +44,6 @@ h1{margin:0;font:700 clamp(34px,10vw,64px)/1 "Pixelify Sans","Courier New",monos
 .stat:nth-child(1){background:var(--ye);transform:rotate(-2deg)}.stat:nth-child(2){background:var(--pk);transform:rotate(1.5deg)}.stat:nth-child(3){background:var(--gr);transform:rotate(-1deg);color:#fff}
 .stat .l{display:block;font:700 10px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 .stat b{display:block;font:700 26px "Pixelify Sans",monospace;font-variant-numeric:tabular-nums}
-/* hours stepper */
-.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:26px 0 18px}
-.step{display:inline-flex;align-items:center;gap:10px;background:var(--sf);border:2px solid var(--bd);border-radius:999px;padding:4px 6px;box-shadow:3px 3px 0 var(--bd)}
-.step span{min-width:112px;text-align:center;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase}
 /* cards */
 .grid{display:grid;gap:30px 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .card{--k:var(--ye);position:relative;background:var(--sf);border:2px solid var(--bd);padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:5px 5px 0 var(--bd);transition:transform .15s,box-shadow .15s}
@@ -149,8 +145,7 @@ h1{font:700 clamp(42px,9vw,76px)/.98 "Pixelify Sans",monospace;color:#302b25;tex
 .stat .l{font-size:9px;color:var(--mu)}
 .stat b{font:700 28px "Pixelify Sans",monospace}
 .bar{margin:26px 0 20px}
-.step{border:2px solid var(--bd);border-radius:10px;box-shadow:0 3px 0 rgba(73,59,46,.15)}
-.step button{border:0;background:var(--grass);color:white;border-radius:6px}
+
 .grid{gap:22px 18px}
 .card{border:2px solid #d8c8ad;border-radius:14px;padding:0 16px 16px;box-shadow:0 5px 0 #ddcfb7;background:var(--sf);transform:none!important}
 .card:hover{transform:translateY(-3px)!important;box-shadow:0 8px 0 #ddcfb7}
@@ -186,45 +181,6 @@ dialog h2{font-family:"Pixelify Sans",monospace}
  .stat b{font-size:24px}
 }
 
-/* Dashboard tools and consistent accessible palette */
-:root{--grass:#568b38;--grass-dark:#365f27;--sky:#b8e2f7;--cream:#fffaf0;--earth:#9b6944;--danger:#a83f32}
-.tools{display:grid;grid-template-columns:minmax(150px,1fr) auto;gap:12px;align-items:center;margin:8px 0 20px;padding:14px;background:#f3eedf;border:1px solid #dfd1b7;border-radius:14px}
-.searchbox{display:flex;align-items:center;gap:8px;background:#fffdf7;border:1px solid #cdbb9d;border-radius:9px;padding:0 10px;color:#655b4d}
-.searchbox input{border:0;box-shadow:none!important;background:transparent;padding:10px 2px;font-size:14px}
-.tools select{font:600 12px "Space Mono",monospace;color:#40372c;background:#fffdf7;border:1px solid #cdbb9d;border-radius:9px;padding:11px;max-width:100%}
-.tool-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
-.tool-btn{flex:1;min-width:85px;padding:10px 12px;background:#fffdf7;color:#40372c;border:1px solid #c5b391;border-radius:8px;font:700 10px "Space Mono",monospace;box-shadow:0 2px 0 #d8c8ad}
-.tool-btn:hover:not(:disabled){background:#e7f0df;border-color:#568b38;box-shadow:0 3px 0 #b7c99e}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #397ca8;outline-offset:3px}
-.pb,.pri,.cta,.fab{background:#568b38;border-color:#365f27;color:#fff}
-.ab{background:#f4ded5;border-color:#b86c55;color:#633d31}
-.tabl{background:#f3e7cc;color:#55452f!important}
-.card:nth-child(4n+2) .tabl{background:#dcebd0;color:#304b26!important}
-.card:nth-child(4n+3) .tabl{background:#f7e0d5;color:#693f31!important}
-.card:nth-child(4n+4) .tabl{background:#dcecf7;color:#294b60!important}
-.stat:nth-child(1),.stat:nth-child(2),.stat:nth-child(3){background:#fffdf7;color:#40372c}
-.stat:nth-child(1){border-color:#b38a3d}.stat:nth-child(2){border-color:#bd7960}.stat:nth-child(3){border-color:#568b38}
-.msg.ok{--c:#477d30}.msg.warn{--c:#94601c}.msg.bad{--c:#a83f32}.msg.none{--c:#71695e}
-body[data-theme="dark"]{background:#1f2b27;color:#eee8da}
-body[data-theme="dark"] main,body[data-theme="dark"] .card,body[data-theme="dark"] .empty,body[data-theme="dark"] .stat,body[data-theme="dark"] .tools{background:#283a30;color:#eee8da;border-color:#61765a}
-body[data-theme="dark"] .nav{background:#283a30;border-color:#61765a}
-body[data-theme="dark"] .hero{background:linear-gradient(90deg,rgba(40,58,48,.97),rgba(40,58,48,.8) 55%,rgba(40,58,48,.1)),linear-gradient(180deg,#45677a 0%,#6c8790 65%,#416d2d 65%,#365f27 100%)}
-body[data-theme="dark"] h1,body[data-theme="dark"] .hello,body[data-theme="dark"] .ovl,body[data-theme="dark"] .name,body[data-theme="dark"] .mu{color:#eee8da}
-body[data-theme="dark"] .tabl{background:#536c43;color:#fff!important}
-body[data-theme="dark"] .searchbox,body[data-theme="dark"] .tools select,body[data-theme="dark"] .tool-btn,body[data-theme="dark"] input,body[data-theme="dark"] dialog{background:#26352d;color:#eee8da;border-color:#71865e}
-body[data-theme="dark"] .pb{background:#568b38;color:#fff}body[data-theme="dark"] .ab{background:#754c42;color:#fff}
-@media(max-width:640px){.tools{grid-template-columns:1fr;gap:9px;padding:11px}.tools select{width:100%}.tool-btn{min-width:calc(50% - 6px)}}
-/* Second-pass layout, feedback and contrast fixes */
-.bulk{display:flex;gap:8px;flex-wrap:wrap}.bulk .tool-btn{flex:0 1 auto;min-width:110px}
-.goal{display:grid;gap:6px}.goal-label{display:flex;justify-content:space-between;align-items:center;font:700 10px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}.goal-label b{color:var(--grass-dark)}
-.goal-track{height:8px;border-radius:99px;background:#e7dfcf;overflow:hidden;border:1px solid #d8c8ad}.goal-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8ab96a,#568b38);transition:width .2s ease}
-.step button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
-body[data-theme="dark"]{--tx:#f0eee5;--mu:#c1c9bd;--paper:#283a30;--sf:#34483a;--bd:#8ba17b;--track:#50624f;--ok:#9bd47c;--warn:#f1c36e;--bad:#ff9786;--none:#c1c9bd;--grass:#76ad55;--grass-dark:#426d31}
-body[data-theme="dark"] .goal-track{background:#4b5d4a;border-color:#71865e}body[data-theme="dark"] .goal-label b{color:#a9d78d}
-body[data-theme="dark"] .stat{background:#34483a!important;color:#f0eee5!important}body[data-theme="dark"] .stat .l{color:#c1c9bd}
-body[data-theme="dark"] .msg{background:rgba(255,255,255,.07)}body[data-theme="dark"] .ring .rt{fill:#f0eee5}
-@media(max-width:640px){.bulk{width:100%}.bulk .tool-btn{flex:1;min-width:0}.bar{align-items:flex-start}.step{max-width:100%}}
-
 /* Unified color system: one palette per theme, no conflicting hard-coded colors */
 :root{
  --bg:#dceef7;--paper:#fffaf0;--sf:#fffdf7;--tx:#302b25;--mu:#71695e;--bd:#b9a98f;
@@ -245,8 +201,7 @@ h1,.name,.ovl,.hello{color:var(--tx)}
 .tag{background:var(--green-soft);color:var(--tx)}
 .stat,.stat:nth-child(1),.stat:nth-child(2),.stat:nth-child(3){background:var(--sf);color:var(--tx);border-color:var(--bd)}
 .stat:nth-child(1){border-bottom:4px solid #c69b42}.stat:nth-child(2){border-bottom:4px solid #bd7960}.stat:nth-child(3){border-bottom:4px solid var(--grass)}
-.step{background:var(--sf);border-color:var(--bd)}
-.step button{background:var(--grass);color:#fff}
+
 .card{background:var(--sf);border-color:var(--bd);box-shadow:0 5px 0 color-mix(in srgb,var(--bd) 65%,transparent)}
 .tabl,.card:nth-child(4n+2) .tabl,.card:nth-child(4n+3) .tabl,.card:nth-child(4n+4) .tabl{background:var(--yellow);color:var(--tx)!important;border-color:var(--bd)}
 .card:nth-child(4n+2) .tabl{background:var(--green-soft)}
@@ -257,9 +212,9 @@ h1,.name,.ovl,.hello{color:var(--tx)}
 .goal-track{background:var(--track);border-color:var(--bd)}
 .goal-track span{background:var(--grass)}
 .goal-label,.goal-label b{color:var(--mu)}
-.tools{background:color-mix(in srgb,var(--sf) 88%,var(--paper));border-color:var(--bd)}
-.searchbox, input, .tools select, .tool-btn{background:var(--sf);color:var(--tx);border-color:var(--bd)}
-.tool-btn{box-shadow:0 2px 0 color-mix(in srgb,var(--bd) 65%,transparent)}
+
+input,  
+
 .ab{background:var(--pink);border-color:#bd7960;color:#633d31}
 button{background:var(--sf);color:var(--tx);border-color:var(--bd)}
 .empty{background:var(--sf);border-color:var(--bd);color:var(--mu)}
@@ -277,7 +232,7 @@ body[data-theme="dark"]{
 body[data-theme="dark"]{background-color:var(--bg);color:var(--tx)}
 body[data-theme="dark"] main,body[data-theme="dark"] .nav,body[data-theme="dark"] .card,
 body[data-theme="dark"] .empty,body[data-theme="dark"] .stat,body[data-theme="dark"] .tools,
-body[data-theme="dark"] .step,body[data-theme="dark"] dialog{background-color:var(--paper);color:var(--tx);border-color:var(--bd)}
+body[data-theme="dark"] dialog{background-color:var(--paper);color:var(--tx);border-color:var(--bd)}
 body[data-theme="dark"] .card,body[data-theme="dark"] .stat{background-color:var(--sf)}
 body[data-theme="dark"] .hero{background:linear-gradient(90deg,color-mix(in srgb,var(--paper) 98%,transparent),color-mix(in srgb,var(--paper) 86%,transparent) 58%,transparent),linear-gradient(180deg,#294554 0%,#3b5960 65%,#365f27 65%,#294a25 100%)}
 body[data-theme="dark"] h1,body[data-theme="dark"] .name,body[data-theme="dark"] .ovl,
@@ -292,17 +247,15 @@ body[data-theme="dark"] .card:nth-child(4n+4) .tabl{background:var(--blue)}
 body[data-theme="dark"] .stat,body[data-theme="dark"] .stat:nth-child(1),
 body[data-theme="dark"] .stat:nth-child(2),body[data-theme="dark"] .stat:nth-child(3){background:var(--sf)!important;color:var(--tx)!important;border-color:var(--bd)}
 body[data-theme="dark"] .searchbox,body[data-theme="dark"] input,
-body[data-theme="dark"] .tools select,body[data-theme="dark"] .tool-btn,
+body[data-theme="dark"] body[data-theme="dark"] 
 body[data-theme="dark"] button{background:var(--sf);color:var(--tx);border-color:var(--bd)}
 body[data-theme="dark"] .pb,body[data-theme="dark"] .pri,body[data-theme="dark"] .cta,
-body[data-theme="dark"] .fab,body[data-theme="dark"] .step button{background:var(--grass);color:#17241f;border-color:var(--grass-dark)}
+body[data-theme="dark"] .fab{background:var(--grass);color:#17241f;border-color:var(--grass-dark)}
 body[data-theme="dark"] .ab{background:var(--pink);color:var(--tx);border-color:var(--bd)}
 body[data-theme="dark"] .msg{background:color-mix(in srgb,var(--c) 16%,var(--sf))}
 body[data-theme="dark"] .ring .rt{fill:var(--tx)}
 body[data-theme="dark"] .toast{background:#101914;color:#f3efe4}
 body[data-theme="dark"] .toast button{background:var(--yellow);color:var(--tx)}
-
-
 
 /* Quick attendance: choose status, then tap 1–5 hours */
 .mark-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -317,18 +270,18 @@ body[data-theme="dark"] .toast button{background:var(--yellow);color:var(--tx)}
 body[data-theme="dark"] .hour-pick{background:var(--sf);color:var(--tx);border-color:var(--bd)}
 body[data-theme="dark"] .mark-actions .selected{outline-color:var(--grass)}
 
-/* Final responsive polish */
+/* Responsive refinements */
 .nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--paper) 92%,transparent)}
 .hero{isolation:isolate}.hero>*{position:relative;z-index:1}
 .stat{transition:transform .18s ease,box-shadow .18s ease}.stat:hover{transform:translateY(-3px)}
 .card{min-width:0;transition:transform .18s ease,box-shadow .18s ease}.card:focus-within{outline:3px solid var(--accent);outline-offset:3px}
-.name{overflow-wrap:anywhere}.tools{position:relative}.searchbox:focus-within{outline:3px solid var(--accent);outline-offset:2px}
-.tool-btn,.cta,.pri,.pb,.ab{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+.name{overflow-wrap:anywhere}.searchbox:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.cta,.pri,.pb,.ab{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .empty{padding:clamp(28px,6vw,52px) 16px}.toast{width:max-content;max-width:min(92vw,520px);border-radius:12px}
-@media(max-width:640px){body{padding:8px 6px 24px}main{padding-inline:12px}.hero{min-height:270px;padding:34px 16px 22px}.hero:after{width:42%;height:30%;opacity:.24}.big{font-size:clamp(48px,15vw,72px)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.stat{min-width:0;padding:10px 8px}.stat b{font-size:clamp(20px,6vw,26px)}.stat .l{font-size:8px;letter-spacing:.02em}.bar{gap:10px}.bulk{width:100%}.bulk .tool-btn{flex:1;min-width:0}.card{padding-bottom:13px}.head{gap:10px}.ring{width:70px;height:70px}.name{font-size:16px}.pb,.ab{padding:11px 8px;font-size:10px}}
+@media(max-width:640px){body{padding:8px 6px 24px}main{padding-inline:12px}.hero{min-height:270px;padding:34px 16px 22px}.hero:after{width:42%;height:30%;opacity:.24}.big{font-size:clamp(48px,15vw,72px)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.stat{min-width:0;padding:10px 8px}.stat b{font-size:clamp(20px,6vw,26px)}.stat .l{font-size:8px;letter-spacing:.02em}.bar{gap:10px}.card{padding-bottom:13px}.head{gap:10px}.ring{width:70px;height:70px}.name{font-size:16px}.pb,.ab{padding:11px 8px;font-size:10px}}
 @media(hover:none){.card:hover,.stat:hover{transform:none}}
-@media(prefers-reduced-motion:reduce){.card,.stat,.tool-btn,button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.card,.stat,button{transition:none!important}}
 </style>
 </head>
 <body>
@@ -362,122 +315,458 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </dialog>
 
 <script>
-(function(){
-"use strict";
-var K="attendance-v3",CIRC=226.19,S=[],pd=null,ed=null,tt=null,last=null,pending={};
-var $=function(i){return document.getElementById(i)};
-function int(v,lo,hi,d){var n=Math.floor(Number(v));return isFinite(n)?Math.min(hi,Math.max(lo,n)):d}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function hr(n){return n+" hour"+(n===1?"":"s")}
-function pc(a,c){return c>0?(Math.floor(a*1000/c)/10).toFixed(1):"0.0"} // truncated: never rounds up to the target
+(function () {
+  "use strict";
 
-function load(){
-  try{
-    var d=JSON.parse(localStorage.getItem(K)||"[]");if(!Array.isArray(d))d=[];
-    S=d.filter(function(s){return s&&typeof s.name==="string"&&s.name.trim()}).map(function(s){
-      var c=int(s.c,0,1e5,0),a=Math.min(int(s.a,0,1e5,0),c);
-      var hist=Array.isArray(s.u)?s.u.filter(function(x){return Array.isArray(x)&&x.length===2&&Number.isInteger(x[0])&&Number.isInteger(x[1])&&x[0]>=0&&x[1]>=0&&x[0]<=x[1]}).slice(-50):[];
-      return{id:String(s.id||uid()),name:s.name.trim().slice(0,60),t:int(s.t,1,100,75),a:a,c:c,u:hist};
+  // Storage and application state
+  var STORAGE_KEY = "attendance-v3";
+  var CIRCUMFERENCE = 226.19;
+  var subjects = [];
+  var pendingStatus = {};
+  var pendingDeleteId = null;
+  var editingId = null;
+  var toastTimer = null;
+  var lastMarkedId = null;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function clampInteger(value, min, max, fallback) {
+    var number = Math.floor(Number(value));
+    return isFinite(number) ? Math.min(max, Math.max(min, number)) : fallback;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (character) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[character];
     });
-  }catch(e){S=[]}
-}
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-
-/* Whole-number math, so no rounding errors. t = target percent (1..100) */
-function status(s){
-  if(s.c<=0)return{k:"none",m:"Mark your first hour to see where you stand.",low:false};
-  var diff=100*s.a-s.t*s.c;                    // >= 0 means at or above target
-  if(diff>=0){
-    var miss=Math.floor(diff/s.t);             // hours you can still miss
-    return miss>0?{k:"ok",m:"You can miss "+hr(miss)+" and stay at "+s.t+"% or above.",low:false}
-                 :{k:"warn",m:"Right at target. Missing any hour drops you below "+s.t+"%.",low:false};
   }
-  if(s.t>=100)return{k:"bad",m:"A 100% target can't be recovered after a missed hour.",low:true};
-  return{k:"bad",m:"Attend the next "+hr(Math.ceil(-diff/(100-s.t)))+" in a row to reach "+s.t+"%.",low:true};
-}
 
-function card(s,i){
-  var st=status(s),pct=s.c>0?s.a/s.c*100:0,col="var(--"+st.k+")";
-  var off=CIRC*(1-Math.min(100,pct)/100);
-  var del=pd===s.id?'<button class="sm dng" data-x="delc">Confirm</button><button class="sm" data-x="delx">Cancel</button>':'<button class="sm" data-x="del">Delete</button>';
-  return'<article class="card" data-id="'+esc(s.id)+'"><div class="tabl mono">+ Subject '+("0"+(i+1)).slice(-2)+'</div><div class="head">'
-    +'<svg class="ring" viewBox="0 0 84 84" role="img" aria-label="'+pc(s.a,s.c)+' percent"><circle class="trk" cx="42" cy="42" r="36" fill="none" stroke-width="7"/>'
-    +(pct>0?'<circle cx="42" cy="42" r="36" fill="none" style="stroke:'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+off+'" transform="rotate(-90 42 42)"/>':"")
-    +'<line class="tick" x1="42" y1="1" x2="42" y2="11" stroke-width="2.5" stroke-linecap="round" transform="rotate('+(s.t*3.6)+' 42 42)"/>'
-    +'<text class="rt" x="42" y="47" text-anchor="middle">'+pc(s.a,s.c)+'%</text></svg>'
-    +'<div><div class="name">'+esc(s.name)+'</div><div class="mu">'+s.a+' of '+s.c+' hours · target '+s.t+'%</div></div></div>'
-    +'<div class="msg '+st.k+'">'+esc(st.m)+'</div>'
-    +'<div class="goal"><div class="goal-label"><span>Target progress</span><b>'+(s.c?Math.min(100,Math.floor((s.a/s.c*100)/s.t*100)):0)+'%</b></div><div class="goal-track"><span style="width:'+(s.c?Math.min(100,(s.a/s.c*100)/s.t*100):0)+'%"></span></div></div>'
-    +'<div class="mark-actions"><button class="pb '+(pending[s.id]==="P"?"selected":"")+'" data-x="modeP" aria-pressed="'+(pending[s.id]==="P")+'">Present</button><button class="ab '+(pending[s.id]==="A"?"selected":"")+'" data-x="modeA" aria-pressed="'+(pending[s.id]==="A")+'">Absent</button></div>'
-    +'<div class="hour-picks" aria-label="Choose number of hours">'+[1,2,3,4,5].map(function(n){return '<button class="hour-pick" data-x="markHours" data-h="'+n+'" '+(pending[s.id]?"":"disabled") +'><span>'+n+'</span><small>hr'+(n===1?"":"s")+'</small></button>'}).join("")+'</div>'
-    +'<div class="foot"><button class="sm" data-x="undo"'+(s.u.length?"":" disabled")+'>Undo</button><span class="row"><button class="sm" data-x="edit">Edit</button>'+del+'</span></div></article>';
-}
-
-function render(){
-  var A=0,C=0,low=0;
-  S.forEach(function(s){A+=s.a;C+=s.c;if(status(s).low)low++});
-  $("ov").textContent=pc(A,C)+"%";$("sn").textContent=S.length;$("sl").textContent=low;$("sh").textContent=C;
-  var view=S.slice();
-  $("list").innerHTML=view.length?view.map(function(s){return card(s,S.indexOf(s))}).join(""):(S.length?'<div class="empty"><b>No subjects yet</b><br>Tap “+ Add subject” to start tracking.</div>':'<div class="empty"><b>No subjects yet</b><br>Tap “+ Add subject” to start tracking.</div>');
-}
-
-$("list").addEventListener("click",function(ev){
-  var b=ev.target.closest("button[data-x]");if(!b)return;
-  var box=b.closest("[data-id]"),id=box&&box.getAttribute("data-id"),s=null;
-  S.forEach(function(z){if(z.id===id)s=z});if(!s)return;
-  var x=b.getAttribute("data-x");
-  if(x==="del"){pd=id;render();return}
-  if(x==="delx"){pd=null;render();return}
-  pd=null;
-  if(x==="edit"){openDlg(s);return}
-  if(x==="modeP"||x==="modeA"){pending[id]=x==="modeP"?"P":"A";render();return}
-  if(x==="markHours"){
-    var mode=pending[id],hours=int(b.getAttribute("data-h"),1,5,1);
-    if(!mode)return;
-    var attended=mode==="P"?hours:0;
-    s.a+=attended;s.c+=hours;s.u.push([attended,hours]);if(s.u.length>50)s.u.shift();
-    delete pending[id];toast(s,s.name+": "+(mode==="P"?"Present":"Absent")+" · "+hours+"h");
+  function createId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
-  else if(x==="undo"){var l=s.u.pop();if(l){s.a=Math.max(0,s.a-l[0]);s.c=Math.max(0,s.c-l[1])}}
-  else if(x==="delc"){delete pending[id];S=S.filter(function(z){return z!==s})}
-  save();render();
-});
-function undoFor(s){var l=s.u.pop();if(l){s.a=Math.max(0,s.a-l[0]);s.c=Math.max(0,s.c-l[1])}}
-function showToast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},3500)}
-function toast(s,m){last=s.id;var t=$("toast");t.innerHTML='<span>'+esc(m)+'</span><button type="button" id="tu">Undo</button>';t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;last=null},4000)}
-$("toast").addEventListener("click",function(ev){
-  if(!ev.target.closest("#tu"))return;
-  {
-    var s=null;S.forEach(function(z){if(z.id===last)s=z});
-    if(s)undoFor(s);
-  }
-  save();render();last=null;$("toast").hidden=true;clearTimeout(tt);
-});
-function openDlg(s){
-  ed=s?s.id:null;$("dt").textContent=s?"Edit subject":"Add subject";
-  $("n").value=s?s.name:"";$("t").value=s?s.t:75;$("a").value=s?s.a:0;$("c").value=s?s.c:0;$("err").textContent="";
-  $("dlg").showModal();$("n").focus();
-}
-$("add").onclick=function(){openDlg(null)};$("fab").onclick=function(){openDlg(null)};
-$("cx").onclick=function(){$("dlg").close()};
-function num(v){v=String(v).trim();if(v==="")return 0;var n=Number(v);return Number.isInteger(n)&&n>=0&&n<=100000?n:NaN}
-$("form").addEventListener("submit",function(ev){
-  ev.preventDefault();
-  var name=$("n").value.trim(),tv=String($("t").value).trim(),t=Number(tv),a=num($("a").value),c=num($("c").value),e="";
-  if(!name)e="Enter a subject name.";
-  else if(S.some(function(s){return s.id!==ed&&s.name.toLowerCase()===name.toLowerCase()}))e="That subject already exists.";
-  else if(tv===""||!Number.isInteger(t)||t<1||t>100)e="Target must be a whole number from 1 to 100.";
-  else if(isNaN(a)||isNaN(c))e="Hours must be whole numbers (0 or more).";
-  else if(a>c)e="Attended hours can't be more than total hours.";
-  $("err").textContent=e;if(e)return;
-  var cur=null;S.forEach(function(s){if(s.id===ed)cur=s});
-  if(cur){cur.name=name;cur.t=t;cur.a=a;cur.c=c;cur.u=[]}
-  else S.push({id:uid(),name:name,t:t,a:a,c:c,u:[]});
-  $("dlg").close();save();render();
-});
 
-load();render();
+  function formatHours(count) {
+    return count + " hour" + (count === 1 ? "" : "s");
+  }
+
+  function percentage(attended, total) {
+    return total > 0
+      ? (Math.floor(attended * 1000 / total) / 10).toFixed(1)
+      : "0.0";
+  }
+
+  // Persistence
+  function loadSubjects() {
+    try {
+      var stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!Array.isArray(stored)) stored = [];
+
+      subjects = stored
+        .filter(function (subject) {
+          return subject && typeof subject.name === "string" && subject.name.trim();
+        })
+        .map(function (subject) {
+          var total = clampInteger(subject.c, 0, 100000, 0);
+          var attended = Math.min(clampInteger(subject.a, 0, 100000, 0), total);
+          var history = Array.isArray(subject.u)
+            ? subject.u.filter(function (entry) {
+                return Array.isArray(entry) &&
+                  entry.length === 2 &&
+                  Number.isInteger(entry[0]) &&
+                  Number.isInteger(entry[1]) &&
+                  entry[0] >= 0 &&
+                  entry[1] >= 0 &&
+                  entry[0] <= entry[1];
+              }).slice(-50)
+            : [];
+
+          return {
+            id: String(subject.id || createId()),
+            name: subject.name.trim().slice(0, 60),
+            target: clampInteger(subject.t, 1, 100, 75),
+            attended: attended,
+            total: total,
+            history: history
+          };
+        });
+    } catch (error) {
+      subjects = [];
+    }
+  }
+
+  function saveSubjects() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(subjects.map(function (subject) {
+        return {
+          id: subject.id,
+          name: subject.name,
+          t: subject.target,
+          a: subject.attended,
+          c: subject.total,
+          u: subject.history
+        };
+      })));
+    } catch (error) {
+      // Storage may be unavailable; keep the current session usable.
+    }
+  }
+
+  // Attendance calculations
+  function getStatus(subject) {
+    if (subject.total <= 0) {
+      return {
+        className: "none",
+        message: "Mark your first hour to see where you stand.",
+        belowTarget: false
+      };
+    }
+
+    var difference = 100 * subject.attended - subject.target * subject.total;
+
+    if (difference >= 0) {
+      var hoursCanMiss = Math.floor(difference / subject.target);
+      return hoursCanMiss > 0
+        ? {
+            className: "ok",
+            message: "You can miss " + formatHours(hoursCanMiss) +
+              " and stay at " + subject.target + "% or above.",
+            belowTarget: false
+          }
+        : {
+            className: "warn",
+            message: "Right at target. Missing any hour drops you below " +
+              subject.target + "%.",
+            belowTarget: false
+          };
+    }
+
+    if (subject.target >= 100) {
+      return {
+        className: "bad",
+        message: "A 100% target can't be recovered after a missed hour.",
+        belowTarget: true
+      };
+    }
+
+    return {
+      className: "bad",
+      message: "Attend the next " +
+        formatHours(Math.ceil(-difference / (100 - subject.target))) +
+        " in a row to reach " + subject.target + "%.",
+      belowTarget: true
+    };
+  }
+
+  function progressPercent(subject) {
+    if (!subject.total) return 0;
+    return Math.min(100, Math.floor(
+      (subject.attended / subject.total * 100) / subject.target * 100
+    ));
+  }
+
+  // Subject card rendering
+  function renderSubject(subject, index) {
+    var status = getStatus(subject);
+    var attendance = percentage(subject.attended, subject.total);
+    var circumferenceOffset = CIRCUMFERENCE *
+      (1 - Math.min(100, Number(attendance)) / 100);
+    var deleteControls = pendingDeleteId === subject.id
+      ? '<button class="sm dng" data-action="confirm-delete">Confirm</button>' +
+        '<button class="sm" data-action="cancel-delete">Cancel</button>'
+      : '<button class="sm" data-action="delete">Delete</button>';
+
+    var hourButtons = [1, 2, 3, 4, 5].map(function (hours) {
+      return '<button class="hour-pick" data-action="mark-hours" data-hours="' +
+        hours + '" ' + (pendingStatus[subject.id] ? "" : "disabled") + '>' +
+        '<span>' + hours + '</span><small>hr' +
+        (hours === 1 ? "" : "s") + '</small></button>';
+    }).join("");
+
+    return '<article class="card" data-id="' + escapeHtml(subject.id) + '">' +
+      '<div class="tabl mono">+ Subject ' +
+      ("0" + (index + 1)).slice(-2) + '</div>' +
+      '<div class="head">' +
+        '<svg class="ring" viewBox="0 0 84 84" role="img" aria-label="' +
+          attendance + ' percent">' +
+          '<circle class="trk" cx="42" cy="42" r="36" fill="none" stroke-width="7"/>' +
+          (subject.total > 0
+            ? '<circle cx="42" cy="42" r="36" fill="none" style="stroke:var(--' +
+              status.className + ')" stroke-width="7" stroke-linecap="round" ' +
+              'stroke-dasharray="' + CIRCUMFERENCE + '" stroke-dashoffset="' +
+              circumferenceOffset + '" transform="rotate(-90 42 42)"/>'
+            : "") +
+          '<line class="tick" x1="42" y1="1" x2="42" y2="11" stroke-width="2.5" ' +
+            'stroke-linecap="round" transform="rotate(' +
+            (subject.target * 3.6) + ' 42 42)"/>' +
+          '<text class="rt" x="42" y="47" text-anchor="middle">' +
+            attendance + '%</text>' +
+        '</svg>' +
+        '<div><div class="name">' + escapeHtml(subject.name) + '</div>' +
+          '<div class="mu">' + subject.attended + ' of ' + subject.total +
+          ' hours · target ' + subject.target + '%</div></div>' +
+      '</div>' +
+      '<div class="msg ' + status.className + '">' +
+        escapeHtml(status.message) + '</div>' +
+      '<div class="goal"><div class="goal-label"><span>Target progress</span>' +
+        '<b>' + progressPercent(subject) + '%</b></div>' +
+        '<div class="goal-track"><span style="width:' +
+          progressPercent(subject) + '%"></span></div></div>' +
+      '<div class="mark-actions">' +
+        '<button class="pb ' + (pendingStatus[subject.id] === "P" ? "selected" : "") +
+          '" data-action="present" aria-pressed="' +
+          (pendingStatus[subject.id] === "P") + '">Present</button>' +
+        '<button class="ab ' + (pendingStatus[subject.id] === "A" ? "selected" : "") +
+          '" data-action="absent" aria-pressed="' +
+          (pendingStatus[subject.id] === "A") + '">Absent</button>' +
+      '</div>' +
+      '<div class="hour-picks" aria-label="Choose number of hours">' +
+        hourButtons + '</div>' +
+      '<div class="foot">' +
+        '<button class="sm" data-action="undo" ' +
+          (subject.history.length ? "" : "disabled") + '>Undo</button>' +
+        '<span class="row"><button class="sm" data-action="edit">Edit</button>' +
+          deleteControls + '</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    var attendedTotal = 0;
+    var hoursTotal = 0;
+    var belowTargetCount = 0;
+
+    subjects.forEach(function (subject) {
+      attendedTotal += subject.attended;
+      hoursTotal += subject.total;
+      if (getStatus(subject).belowTarget) belowTargetCount++;
+    });
+
+    byId("ov").textContent = percentage(attendedTotal, hoursTotal) + "%";
+    byId("sn").textContent = subjects.length;
+    byId("sl").textContent = belowTargetCount;
+    byId("sh").textContent = hoursTotal;
+
+    byId("list").innerHTML = subjects.length
+      ? subjects.map(renderSubject).join("")
+      : '<div class="empty"><b>No subjects yet</b><br>' +
+        'Tap “+ Add subject” to start tracking.</div>';
+  }
+
+  // Undo and feedback
+  function undoSubject(subject) {
+    var lastEntry = subject.history.pop();
+    if (!lastEntry) return;
+
+    subject.attended = Math.max(0, subject.attended - lastEntry[0]);
+    subject.total = Math.max(0, subject.total - lastEntry[1]);
+  }
+
+  function showToast(subject, message) {
+    lastMarkedId = subject ? subject.id : null;
+    var toast = byId("toast");
+
+    toast.innerHTML = subject
+      ? '<span>' + escapeHtml(message) +
+        '</span><button type="button" id="toastUndo">Undo</button>'
+      : escapeHtml(message);
+
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.hidden = true;
+      lastMarkedId = null;
+    }, 4000);
+  }
+
+  // Subject actions
+  function handleSubjectAction(event) {
+    var button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    var card = button.closest("[data-id]");
+    var subjectId = card && card.getAttribute("data-id");
+    var subject = subjects.find(function (item) {
+      return item.id === subjectId;
+    });
+    if (!subject) return;
+
+    var action = button.getAttribute("data-action");
+
+    if (action === "delete") {
+      pendingDeleteId = subjectId;
+      render();
+      return;
+    }
+
+    if (action === "cancel-delete") {
+      pendingDeleteId = null;
+      render();
+      return;
+    }
+
+    pendingDeleteId = null;
+
+    if (action === "edit") {
+      openDialog(subject);
+      return;
+    }
+
+    if (action === "present" || action === "absent") {
+      pendingStatus[subjectId] = action === "present" ? "P" : "A";
+      render();
+      return;
+    }
+
+    if (action === "mark-hours") {
+      var selectedStatus = pendingStatus[subjectId];
+      var hours = clampInteger(button.getAttribute("data-hours"), 1, 5, 1);
+      if (!selectedStatus) return;
+
+      var attendedHours = selectedStatus === "P" ? hours : 0;
+      subject.attended += attendedHours;
+      subject.total += hours;
+      subject.history.push([attendedHours, hours]);
+      if (subject.history.length > 50) subject.history.shift();
+
+      delete pendingStatus[subjectId];
+      saveSubjects();
+      render();
+      showToast(subject, subject.name + ": " +
+        (selectedStatus === "P" ? "Present" : "Absent") + " · " + hours + "h");
+      return;
+    }
+
+    if (action === "undo") {
+      undoSubject(subject);
+    } else if (action === "confirm-delete") {
+      delete pendingStatus[subjectId];
+      subjects = subjects.filter(function (item) {
+        return item.id !== subjectId;
+      });
+    }
+
+    saveSubjects();
+    render();
+  }
+
+  // Add and edit dialog
+  function openDialog(subject) {
+    editingId = subject ? subject.id : null;
+    byId("dt").textContent = subject ? "Edit subject" : "Add subject";
+    byId("n").value = subject ? subject.name : "";
+    byId("t").value = subject ? subject.target : 75;
+    byId("a").value = subject ? subject.attended : 0;
+    byId("c").value = subject ? subject.total : 0;
+    byId("err").textContent = "";
+    byId("dlg").showModal();
+    byId("n").focus();
+  }
+
+  function parseNonNegativeInteger(value) {
+    var trimmed = String(value).trim();
+    if (!trimmed) return 0;
+
+    var number = Number(trimmed);
+    return Number.isInteger(number) && number >= 0 && number <= 100000
+      ? number
+      : NaN;
+  }
+
+  function handleFormSubmit(event) {
+    event.preventDefault();
+
+    var name = byId("n").value.trim();
+    var targetText = String(byId("t").value).trim();
+    var target = Number(targetText);
+    var attended = parseNonNegativeInteger(byId("a").value);
+    var total = parseNonNegativeInteger(byId("c").value);
+    var error = "";
+
+    if (!name) {
+      error = "Enter a subject name.";
+    } else if (subjects.some(function (subject) {
+      return subject.id !== editingId &&
+        subject.name.toLowerCase() === name.toLowerCase();
+    })) {
+      error = "That subject already exists.";
+    } else if (!targetText || !Number.isInteger(target) || target < 1 || target > 100) {
+      error = "Target must be a whole number from 1 to 100.";
+    } else if (isNaN(attended) || isNaN(total)) {
+      error = "Hours must be whole numbers (0 or more).";
+    } else if (attended > total) {
+      error = "Attended hours can't be more than total hours.";
+    }
+
+    byId("err").textContent = error;
+    if (error) return;
+
+    var existing = subjects.find(function (subject) {
+      return subject.id === editingId;
+    });
+
+    if (existing) {
+      existing.name = name;
+      existing.target = target;
+      existing.attended = attended;
+      existing.total = total;
+      existing.history = [];
+    } else {
+      subjects.push({
+        id: createId(),
+        name: name,
+        target: target,
+        attended: attended,
+        total: total,
+        history: []
+      });
+    }
+
+    byId("dlg").close();
+    saveSubjects();
+    render();
+  }
+
+  // Event listeners and startup
+  byId("list").addEventListener("click", handleSubjectAction);
+  byId("toast").addEventListener("click", function (event) {
+    if (!event.target.closest("#toastUndo") || !lastMarkedId) return;
+
+    var subject = subjects.find(function (item) {
+      return item.id === lastMarkedId;
+    });
+
+    if (subject) {
+      undoSubject(subject);
+      saveSubjects();
+      render();
+    }
+
+    byId("toast").hidden = true;
+    lastMarkedId = null;
+    clearTimeout(toastTimer);
+  });
+
+  byId("add").addEventListener("click", function () {
+    openDialog(null);
+  });
+  byId("fab").addEventListener("click", function () {
+    openDialog(null);
+  });
+  byId("cx").addEventListener("click", function () {
+    byId("dlg").close();
+  });
+  byId("form").addEventListener("submit", handleFormSubmit);
+
+  loadSubjects();
+  render();
 })();
 </script>
 </body>

@@ -302,6 +302,19 @@ body[data-theme="dark"] .ring .rt{fill:var(--tx)}
 body[data-theme="dark"] .toast{background:#101914;color:#f3efe4}
 body[data-theme="dark"] .toast button{background:var(--yellow);color:var(--tx)}
 
+
+/* Final responsive polish */
+.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--paper) 92%,transparent)}
+.hero{isolation:isolate}.hero>*{position:relative;z-index:1}
+.stat{transition:transform .18s ease,box-shadow .18s ease}.stat:hover{transform:translateY(-3px)}
+.card{min-width:0;transition:transform .18s ease,box-shadow .18s ease}.card:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.name{overflow-wrap:anywhere}.tools{position:relative}.searchbox:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.tool-btn,.cta,.pri,.pb,.ab{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.empty{padding:clamp(28px,6vw,52px) 16px}.toast{width:max-content;max-width:min(92vw,520px);border-radius:12px}
+@media(max-width:640px){body{padding:8px 6px 24px}main{padding-inline:12px}.hero{min-height:270px;padding:34px 16px 22px}.hero:after{width:42%;height:30%;opacity:.24}.big{font-size:clamp(48px,15vw,72px)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.stat{min-width:0;padding:10px 8px}.stat b{font-size:clamp(20px,6vw,26px)}.stat .l{font-size:8px;letter-spacing:.02em}.bar{gap:10px}.bulk{width:100%}.bulk .tool-btn{flex:1;min-width:0}.card{padding-bottom:13px}.head{gap:10px}.ring{width:70px;height:70px}.name{font-size:16px}.pb,.ab{padding:11px 8px;font-size:10px}}
+@media(hover:none){.card:hover,.stat:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.card,.stat,.tool-btn,button{transition:none!important}}
 </style>
 </head>
 <body>
@@ -424,8 +437,22 @@ $("list").addEventListener("click",function(ev){
 function setH(n){H=int(n,1,12,1);$("hl").textContent=H+(H===1?" hour":" hours")+" per mark";$("hm").disabled=H<=1;$("hp").disabled=H>=12;try{localStorage.setItem(HK,H)}catch(e){}render()}
 function step(d){setH(H+d)}
 function undoFor(s){var l=s.u.pop();if(l){s.a=Math.max(0,s.a-l[0]);s.c=Math.max(0,s.c-l[1])}}
-function toast(s,m){last=s.id;var t=$("toast");t.innerHTML='<span>'+esc(m)+'</span><button type="button" id="tu">Undo</button>';t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},4000)}
-$("toast").addEventListener("click",function(ev){if(!ev.target.closest("#tu"))return;var s=null;S.forEach(function(z){if(z.id===last)s=z});if(s){undoFor(s);save();render()}$("toast").hidden=true});
+function showToast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},3500)}
+function toast(s,m){last=s.id;var t=$("toast");t.innerHTML='<span>'+esc(m)+'</span><button type="button" id="tu">Undo</button>';t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;last=null},4000)}
+$("toast").addEventListener("click",function(ev){
+  if(!ev.target.closest("#tu"))return;
+  if(last==="__bulk__"){
+    lastBulk.forEach(function(item){
+      var s=null;S.forEach(function(z){if(z.id===item.id)s=z});
+      if(s){s.a=Math.max(0,s.a-item.delta);s.c=Math.max(0,s.c-item.hours);var h=s.u[s.u.length-1];if(h&&h[0]===item.delta&&h[1]===item.hours)s.u.pop()}
+    });
+    lastBulk=[];
+  }else{
+    var s=null;S.forEach(function(z){if(z.id===last)s=z});
+    if(s)undoFor(s);
+  }
+  save();render();last=null;$("toast").hidden=true;clearTimeout(tt);
+});
 $("hm").onclick=function(){step(-1)};$("hp").onclick=function(){step(1)};
 
 function openDlg(s){
@@ -452,12 +479,19 @@ $("form").addEventListener("submit",function(ev){
 });
 
 /* Bulk attendance actions use the same undo history as individual marks */
+var lastBulk=[];
 function markAll(present){
-  if(!S.length){alert("Add a subject first.");return}
+  if(!S.length){showToast("Add a subject first.");return}
   var action=present?"present":"absent";
   if(!confirm("Mark "+action+" for all "+S.length+" subjects ("+H+" hour"+(H===1?"":"s")+" each)?"))return;
-  S.forEach(function(s){s.a+=present?H:0;s.c+=H;s.u.push([present?H:0,H]);if(s.u.length>50)s.u.shift()});
-  save();render();var t=$("toast");t.textContent="All subjects marked "+action+".";t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},3500);
+  lastBulk=[];
+  S.forEach(function(s){
+    lastBulk.push({id:s.id,delta:present?H:0,hours:H});
+    s.a+=present?H:0;s.c+=H;s.u.push([present?H:0,H]);if(s.u.length>50)s.u.shift();
+  });
+  save();render();last="__bulk__";
+  var t=$("toast");t.innerHTML='<span>All subjects marked '+action+'.</span><button type="button" id="tu">Undo</button>';
+  t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;last=null;lastBulk=[]},5000);
 }
 $("allPresent").addEventListener("click",function(){markAll(true)});
 $("allAbsent").addEventListener("click",function(){markAll(false)});

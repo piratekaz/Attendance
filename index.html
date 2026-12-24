@@ -303,6 +303,20 @@ body[data-theme="dark"] .toast{background:#101914;color:#f3efe4}
 body[data-theme="dark"] .toast button{background:var(--yellow);color:var(--tx)}
 
 
+
+/* Quick attendance: choose status, then tap 1–5 hours */
+.mark-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mark-actions button{min-height:43px;font-weight:800}
+.mark-actions .selected{outline:3px solid var(--grass-dark);outline-offset:2px;box-shadow:0 3px 0 var(--grass-dark);transform:translateY(-1px)}
+.hour-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.hour-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:8px 3px;border:1px solid #c5b391;border-radius:9px;background:#fffdf7;color:#40372c;box-shadow:0 2px 0 #d8c8ad}
+.hour-pick span{font:700 17px "Pixelify Sans",monospace;line-height:1.1}
+.hour-pick small{font:700 9px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.hour-pick:not(:disabled):hover{background:#e7f0df;border-color:var(--grass);transform:translateY(-2px)}
+.hour-pick:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+body[data-theme="dark"] .hour-pick{background:var(--sf);color:var(--tx);border-color:var(--bd)}
+body[data-theme="dark"] .mark-actions .selected{outline-color:var(--grass)}
+
 /* Final responsive polish */
 .nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--paper) 92%,transparent)}
 .hero{isolation:isolate}.hero>*{position:relative;z-index:1}
@@ -358,7 +372,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <script>
 (function(){
 "use strict";
-var K="attendance-v3",HK="attendance-h",CIRC=226.19,S=[],pd=null,ed=null,H=1,tt=null,last=null;
+var K="attendance-v3",HK="attendance-h",CIRC=226.19,S=[],pd=null,ed=null,H=1,tt=null,last=null,pending={};
 var $=function(i){return document.getElementById(i)};
 function int(v,lo,hi,d){var n=Math.floor(Number(v));return isFinite(n)?Math.min(hi,Math.max(lo,n)):d}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -403,7 +417,8 @@ function card(s,i){
     +'<div><div class="name">'+esc(s.name)+'</div><div class="mu">'+s.a+' of '+s.c+' hours · target '+s.t+'%</div></div></div>'
     +'<div class="msg '+st.k+'">'+esc(st.m)+'</div>'
     +'<div class="goal"><div class="goal-label"><span>Target progress</span><b>'+(s.c?Math.min(100,Math.floor((s.a/s.c*100)/s.t*100)):0)+'%</b></div><div class="goal-track"><span style="width:'+(s.c?Math.min(100,(s.a/s.c*100)/s.t*100):0)+'%"></span></div></div>'
-    +'<div class="row"><button class="pb" data-x="P">Present · '+H+'h</button><button class="ab" data-x="A">Absent · '+H+'h</button></div>'
+    +'<div class="mark-actions"><button class="pb '+(pending[s.id]==="P"?"selected":"")+'" data-x="modeP" aria-pressed="'+(pending[s.id]==="P")+'">Present</button><button class="ab '+(pending[s.id]==="A"?"selected":"")+'" data-x="modeA" aria-pressed="'+(pending[s.id]==="A")+'">Absent</button></div>'
+    +'<div class="hour-picks" aria-label="Choose number of hours">'+[1,2,3,4,5].map(function(n){return '<button class="hour-pick" data-x="markHours" data-h="'+n+'" '+(pending[s.id]?"":"disabled") +'><span>'+n+'</span><small>hr'+(n===1?"":"s")+'</small></button>'}).join("")+'</div>'
     +'<div class="foot"><button class="sm" data-x="undo"'+(s.u.length?"":" disabled")+'>Undo</button><span class="row"><button class="sm" data-x="edit">Edit</button>'+del+'</span></div></article>';
 }
 
@@ -431,9 +446,16 @@ $("list").addEventListener("click",function(ev){
   if(x==="delx"){pd=null;render();return}
   pd=null;
   if(x==="edit"){openDlg(s);return}
-  if(x==="P"||x==="A"){var da=x==="P"?H:0;s.a+=da;s.c+=H;s.u.push([da,H]);if(s.u.length>50)s.u.shift();toast(s,s.name+": "+(x==="P"?"Present":"Absent")+" "+H+"h")}
+  if(x==="modeP"||x==="modeA"){pending[id]=x==="modeP"?"P":"A";render();return}
+  if(x==="markHours"){
+    var mode=pending[id],hours=int(b.getAttribute("data-h"),1,5,1);
+    if(!mode)return;
+    var attended=mode==="P"?hours:0;
+    s.a+=attended;s.c+=hours;s.u.push([attended,hours]);if(s.u.length>50)s.u.shift();
+    delete pending[id];toast(s,s.name+": "+(mode==="P"?"Present":"Absent")+" · "+hours+"h");
+  }
   else if(x==="undo"){var l=s.u.pop();if(l){s.a=Math.max(0,s.a-l[0]);s.c=Math.max(0,s.c-l[1])}}
-  else if(x==="delc")S=S.filter(function(z){return z!==s});
+  else if(x==="delc"){delete pending[id];S=S.filter(function(z){return z!==s})}
   save();render();
 });
 function setH(n){H=int(n,1,12,1);$("hl").textContent=H+(H===1?" hour":" hours")+" per mark";$("hm").disabled=H<=1;$("hp").disabled=H>=12;try{localStorage.setItem(HK,H)}catch(e){}render()}

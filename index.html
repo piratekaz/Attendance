@@ -349,10 +349,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <span class="mu hw hwh" style="font-size:17px">Set hours, then mark attendance.</span><div class="bulk"><button class="tool-btn" id="allPresent" type="button">✓ All present</button><button class="tool-btn" id="allAbsent" type="button">× All absent</button></div>
 </div>
 
-<section class="tools" aria-label="Attendance tools">
+<section class="tools" aria-label="Subject tools">
 <label class="searchbox">⌕ <input id="search" type="search" placeholder="Search subjects…" aria-label="Search subjects"></label>
-<select id="sort" aria-label="Sort subjects"><option value="name">Sort: Name</option><option value="attendance">Sort: Lowest attendance</option><option value="risk">Sort: Needs attention</option><option value="recent">Sort: Recently added</option></select>
-<div class="tool-actions"><button class="tool-btn" id="theme" type="button">☾ Dark</button><button class="tool-btn" id="csv" type="button">↓ CSV</button><button class="tool-btn" id="backup" type="button">↓ Backup</button><button class="tool-btn" id="restore" type="button">↑ Import</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></section><section class="grid" id="list" aria-live="polite"></section>
+<select id="sort" aria-label="Sort subjects"><option value="name">Sort: Name</option><option value="attendance">Sort: Lowest attendance</option><option value="risk">Sort: Needs attention</option><option value="recent">Sort: Recently added</option></select></section><section class="grid" id="list" aria-live="polite"></section>
 <p class="mu hw" style="font-size:16px">Saved in this browser only.</p>
 </main>
 
@@ -522,16 +521,6 @@ $("allAbsent").addEventListener("click",function(){markAll(false)});
 
 /* Search, sort, theme and portable data tools */
 $("search").addEventListener("input",render);$("sort").addEventListener("change",render);
-function applyTheme(mode){document.body.setAttribute("data-theme",mode);$("theme").textContent=mode==="dark"?"☀ Light":"☾ Dark";try{localStorage.setItem("attendance-theme",mode)}catch(e){}}
-var savedTheme="light";try{savedTheme=localStorage.getItem("attendance-theme")||"light"}catch(e){}applyTheme(savedTheme==="dark"?"dark":"light");
-$("theme").addEventListener("click",function(){applyTheme(document.body.getAttribute("data-theme")==="dark"?"light":"dark")});
-function downloadFile(name,type,data){var blob=new Blob([data],{type:type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000)}
-function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
-$("csv").addEventListener("click",function(){var rows=[["Subject","Attended hours","Total hours","Attendance %","Target %","Status"]];S.forEach(function(s){rows.push([s.name,s.a,s.c,pc(s.a,s.c),s.t,status(s).low?"Below target":status(s).k==="warn"?"At target":"On track"])});downloadFile("attendance-report.csv","text/csv;charset=utf-8",rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n"))});
-$("backup").addEventListener("click",function(){downloadFile("attendance-backup.json","application/json",JSON.stringify({version:1,exportedAt:new Date().toISOString(),subjects:S.map(function(s){return{id:s.id,name:s.name,t:s.t,a:s.a,c:s.c,u:s.u}})},null,2))});
-$("restore").addEventListener("click",function(){$("restoreFile").click()});
-$("restoreFile").addEventListener("change",function(){var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(String(reader.result||"")),items=Array.isArray(data)?data:data.subjects;if(!Array.isArray(items))throw Error("Invalid backup");var imported=items.map(function(s){var name=String(s.name||"").trim(),t=Number(s.t),a=Number(s.a),c=Number(s.c);if(!name||name.length>60||!Number.isInteger(t)||t<1||t>100||!Number.isInteger(a)||!Number.isInteger(c)||a<0||c<0||a>c||c>100000)throw Error("Invalid subject");return{id:uid(),name:name,t:t,a:a,c:c,u:Array.isArray(s.u)?s.u:[]}});if(!confirm("Replace your current "+S.length+" subjects with "+imported.length+" imported subjects?"))return;S=imported;pd=null;save();render();alert("Backup imported successfully.")}catch(e){alert("Import failed. Choose a valid Attendance JSON backup.")}finally{$("restoreFile").value=""}};reader.onerror=function(){alert("Could not read that file.");$("restoreFile").value=""};reader.readAsText(file)});
-
 load();try{H=int(localStorage.getItem(HK),1,12,1)}catch(e){}setH(H);
 })();
 </script>

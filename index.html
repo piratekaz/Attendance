@@ -243,6 +243,60 @@ dialog label{display:block;margin:14px 0 6px;color:var(--mu);font-size:11px;font
 }
 @media(hover:none){.card:hover,button:hover:not(:disabled){transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+
+/* Spacing and alignment correction */
+main{padding-inline:clamp(16px,3.2vw,34px)}
+.nav{margin-inline:calc(-1 * clamp(16px,3.2vw,34px));padding-inline:clamp(16px,3.2vw,30px)}
+.hero{padding-inline:clamp(20px,5vw,62px);gap:4px}
+.stats{gap:12px}
+.grid{align-items:stretch;gap:22px}
+.card{gap:15px;padding:0 20px 19px}
+.tabl{margin-inline:-20px;padding:12px 20px}
+.head{gap:16px}
+.head>div{min-width:0}
+.msg{margin:0}
+.goal{gap:8px}
+.mark-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hour-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.hour-pick{display:flex;min-width:0;min-height:58px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);box-shadow:none}
+.hour-pick span{font:700 18px/1.1 "Inter",sans-serif}
+.hour-pick small{font:700 9px/1.2 "Space Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.hour-pick:not(:disabled):hover{border-color:var(--grass);background:var(--accent-soft)}
+.hour-pick:disabled{opacity:.42;box-shadow:none}
+.foot{gap:10px;padding-top:5px}
+.foot>.row{gap:7px}
+button{padding-inline:15px}
+dialog form{display:flex;flex-direction:column;gap:2px}
+dialog .two{gap:14px}
+@media(max-width:680px){
+ body{padding:8px 7px 24px}
+ main{padding-inline:13px}
+ .nav{margin-inline:-13px;padding-inline:13px}
+ .hero{padding:29px 16px 21px;gap:3px}
+ .stats{gap:7px}
+ .grid{gap:15px}
+ .card{gap:13px;padding:0 15px 15px}
+ .tabl{margin-inline:-15px;padding:11px 15px}
+ .head{gap:11px}
+ .mark-actions{gap:8px}
+ .hour-picks{gap:6px}
+ .hour-pick{min-height:53px;padding:7px 2px}
+ .foot{gap:7px}
+ .foot>.row{gap:5px}
+ button{padding-inline:12px}
+}
+@media(max-width:380px){
+ main{padding-inline:11px}
+ .card{padding-inline:12px}
+ .tabl{margin-inline:-12px;padding-inline:12px}
+ .hour-picks{gap:4px}
+ .hour-pick{min-height:49px;border-radius:10px}
+ .hour-pick span{font-size:16px}
+ .sm{padding-inline:9px}
+ .foot>.row{gap:4px}
+}
+
 </style>
 </head>
 <body>

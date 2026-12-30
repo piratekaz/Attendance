@@ -252,6 +252,80 @@ dialog form{display:flex;flex-direction:column;gap:2px}
 }
 @media(hover:none){.card:hover,button:hover:not(:disabled){transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+
+/* Final spacing pass: consistent rhythm across all screen sizes */
+body{padding:20px 14px 32px}
+main{padding:0 clamp(16px,3vw,30px) 40px}
+.nav{margin-bottom:22px;padding-block:12px}
+.hero{margin-bottom:20px;padding-block:clamp(24px,4vw,38px);gap:3px}
+.stats{gap:10px;margin-top:16px}
+.stat{padding:12px 14px}
+.grid{gap:18px}
+.card{gap:13px;padding:0 17px 16px}
+.tabl{margin-inline:-17px;padding:11px 17px}
+.head{gap:13px}
+.msg{margin-block:0;padding:10px 12px}
+.goal{gap:6px}
+.row{gap:7px}
+.foot{gap:8px;padding-top:4px}
+.empty{padding:32px 16px}
+dialog{padding:20px}
+dialog form{gap:7px}
+dialog label{margin:8px 0 3px}
+dialog .two{gap:10px}
+.end{gap:8px;margin-top:10px}
+.toast{gap:8px;padding:8px 9px 8px 13px}
+@media(min-width:981px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+@media(min-width:681px) and (max-width:980px){
+ body{padding:14px 10px 24px}
+ main{padding-inline:20px}
+ .nav{margin-inline:-20px;padding-inline:20px}
+ .hero{min-height:250px;margin-bottom:18px}
+ .grid{gap:15px}
+ .card{padding-inline:15px}
+ .tabl{margin-inline:-15px;padding-inline:15px}
+}
+@media(max-width:680px){
+ body{padding:7px 6px 18px}
+ main{padding:0 12px 84px}
+ .nav{margin-bottom:14px}
+ .hero{min-height:0;margin-bottom:15px;padding:24px 14px 16px;gap:2px}
+ .namebox{margin:8px 0 3px}
+ .big{margin-top:5px}
+ .ovl{margin-top:10px}
+ .stats{gap:6px;margin-top:12px}
+ .stat{padding:8px 6px}
+ .grid{gap:12px}
+ .card{gap:11px;padding:0 12px 12px}
+ .tabl{margin-inline:-12px;padding:9px 12px}
+ .head{gap:9px}
+ .ring{width:64px;height:64px}
+ .msg{padding:9px 10px}
+ .goal{gap:5px}
+ .foot{gap:5px;padding-top:2px}
+ .foot>.row{gap:4px}
+ .empty{padding:27px 12px}
+ dialog{padding:16px}
+ dialog .two{gap:8px}
+}
+@media(max-width:380px){
+ body{padding-inline:5px}
+ main{padding-inline:9px}
+ .nav{margin-inline:-9px;padding-inline:9px;gap:6px}
+ .hero{padding-inline:11px}
+ .stat{padding:7px 4px}
+ .stat .l{font-size:7px}
+ .card{padding-inline:10px}
+ .tabl{margin-inline:-10px;padding-inline:10px}
+ .head{gap:8px}
+ .ring{width:58px;height:58px}
+ .pb,.ab{min-height:40px;padding-inline:6px}
+ .foot>.row{gap:3px}
+}
+
 </style>
 </head>
 <body>

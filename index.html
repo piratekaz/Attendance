@@ -342,10 +342,6 @@ input{border:1px solid var(--border);border-radius:9px;background:var(--surface)
       '</div>' +
       '<div class="msg ' + status.className + '">' +
         escapeHtml(status.message) + '</div>' +
-      '<div class="goal"><div class="goal-label"><span>Progress to target</span>' +
-        '<b>' + progressPercent(subject) + '%</b></div>' +
-        '<div class="goal-track" role="progressbar" aria-label="Progress towards attendance target" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + progressPercent(subject) + '"><span style="width:' +
-          progressPercent(subject) + '%"></span></div></div>' +
       '<div class="mark-actions">' +
         '<button class="pb ' + (pendingStatus[subject.id] === "P" ? "selected" : "") +
           '" data-action="present" aria-pressed="' +

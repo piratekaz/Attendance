@@ -1,636 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Attendance Tracker – Student Attendance Calculator</title>
-<meta name="description" content="Track class attendance by subject, calculate your overall percentage, set attendance targets, and see how many classes you can miss or need to attend. Free student attendance tracker.">
-<meta name="keywords" content="attendance tracker, student attendance tracker, attendance calculator, class attendance calculator, college attendance tracker, school attendance tracker, subject wise attendance, attendance percentage calculator, attendance target calculator, how many classes can I miss, attendance management, student productivity">
-<meta name="application-name" content="Attendance Tracker">
-<meta name="author" content="Kaz">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#477b9b">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Attendance Tracker – Student Attendance Calculator">
-<meta property="og:description" content="Track attendance subject by subject, calculate percentages, and find out how many classes you can miss or need to attend.">
-<meta property="og:site_name" content="Attendance Tracker">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Attendance Tracker – Student Attendance Calculator">
-<meta name="twitter:description" content="A simple student attendance tracker with subject-wise percentages, attendance goals, and class calculations.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Attendance Tracker",
-  "description": "A free student attendance calculator for tracking subject-wise attendance, percentages, and attendance targets.",
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript and local storage",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "INR"
-  }
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Inter:wght@400;600;800&family=Pixelify+Sans:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#477b9b;--paper:rgba(241,248,250,.84);--surface:rgba(255,255,255,.78);--surface-2:rgba(228,240,244,.72);--text:#173247;--muted:#577387;--border:rgba(255,255,255,.58);--accent:#b8e34a;--accent-strong:#356d87;--accent-soft:#e7f2d5;--success:#4f936c;--warning:#b88a35;--danger:#c65c63;--neutral:#78909c;--track:rgba(70,112,132,.16);--shadow:0 16px 42px rgba(17,54,76,.16);--radius-lg:22px;--radius-xl:28px}
-:root[data-theme="dark"],body[data-theme="dark"]{color-scheme:dark;--bg:#172d3b;--paper:rgba(20,39,51,.9);--surface:rgba(34,59,73,.88);--surface-2:rgba(43,70,83,.8);--text:#f0f7f7;--muted:#b3c8d0;--border:rgba(205,231,238,.2);--accent:#c6ef55;--accent-strong:#83c2d5;--accent-soft:#304d45;--success:#91d5a8;--warning:#f0c66d;--danger:#ff9a9e;--neutral:#adc3cc;--track:rgba(200,228,235,.16);--shadow:0 18px 48px rgba(0,0,0,.25)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#172d3b;--paper:rgba(20,39,51,.9);--surface:rgba(34,59,73,.88);--surface-2:rgba(43,70,83,.8);--text:#f0f7f7;--muted:#b3c8d0;--border:rgba(205,231,238,.2);--accent:#c6ef55;--accent-strong:#83c2d5;--accent-soft:#304d45;--success:#91d5a8;--warning:#f0c66d;--danger:#ff9a9e;--neutral:#adc3cc;--track:rgba(200,228,235,.16);--shadow:0 18px 48px rgba(0,0,0,.25)}}
-*{box-sizing:border-box}html{min-width:320px;scroll-behavior:smooth;scroll-padding-top:82px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{min-width:320px;min-height:100vh;margin:0;padding:20px 16px 40px;background:linear-gradient(180deg,#4f83a2 0%,#79a9bf 38%,#8aa96c 38%,#6c914e 100%);background-attachment:fixed;color:var(--text);font:400 14px/1.55 Inter,ui-sans-serif,system-ui,sans-serif}
-main{width:100%;max-width:1180px;min-height:calc(100vh - 60px);margin:0 auto;padding:0 30px 52px;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--paper);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.hw{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.025em}.mono{font:700 10px/1.3 "Space Mono",monospace;letter-spacing:.1em;text-transform:uppercase}.mu{color:var(--muted);font-size:12px}
-.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:11px;min-height:70px;margin:0 -30px 25px;padding:13px 28px;border-bottom:1px solid var(--border);background:rgba(48,91,115,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.dot{width:30px;height:30px;flex:none;border-radius:10px;background:linear-gradient(145deg,#d5f26c,#8ebc3f);box-shadow:inset 0 1px rgba(255,255,255,.7),0 5px 14px rgba(15,52,65,.18)}.tab-h{padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.18);color:#fff}.nav .sp{flex:1}
-.cta,.pri{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:11px 17px;border:1px solid rgba(255,255,255,.45);border-radius:12px;background:var(--accent);color:#203a34;font:700 11px "Space Mono",monospace;letter-spacing:.035em;text-transform:uppercase;box-shadow:0 6px 16px rgba(17,54,76,.16)}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:8px 13px;border:1px solid rgba(255,255,255,.5);border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:700}.theme-symbol{font-size:15px}
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:310px;overflow:hidden;margin:0 0 22px;padding:38px clamp(24px,5vw,58px);border:1px solid rgba(255,255,255,.62);border-radius:var(--radius-lg);background:linear-gradient(112deg,rgba(255,255,255,.86),rgba(240,248,244,.64) 62%,rgba(214,235,221,.42));box-shadow:0 12px 34px rgba(20,57,74,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.hero:after{content:"";position:absolute;z-index:-1;right:4%;bottom:-28%;width:38%;height:82%;border:2px solid rgba(182,226,67,.65);border-radius:50%;box-shadow:0 0 0 22px rgba(182,226,67,.12),0 0 0 48px rgba(255,255,255,.12);pointer-events:none}
-.hello{color:#376f83;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.namebox{position:relative;display:inline-block;margin:10px 0 4px}h1{margin:0;color:#15364a;font-size:clamp(40px,6vw,64px);font-weight:850;line-height:.98;letter-spacing:-.07em}
-.pill{position:absolute;padding:7px 12px;border:1px solid rgba(255,255,255,.9);border-radius:8px;background:rgba(255,255,255,.86);color:#21475a;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 7px 18px rgba(24,64,80,.13);backdrop-filter:blur(8px)}.p1{top:-24px;left:5px;transform:rotate(-4deg)}.p2{top:-22px;right:-108px;transform:rotate(3deg)}
-.tag{display:inline-block;margin:12px 0 0;padding:7px 12px;border-radius:8px;background:#eaf5c9;color:#426b39;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.ovl{margin-top:20px;color:#577487;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.big{margin-top:3px;color:#2e7189;font-size:clamp(48px,8vw,74px);font-weight:850;line-height:1;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(100%,540px);margin:20px 0 0}.stat{min-width:0;padding:12px 15px;border:1px solid rgba(255,255,255,.75);border-radius:14px;background:rgba(255,255,255,.56);box-shadow:0 7px 20px rgba(30,69,83,.08);backdrop-filter:blur(10px)}.stat .l{display:block;color:#567386;font:700 9px "Space Mono",monospace;letter-spacing:.07em;text-transform:uppercase}.stat b{display:block;margin-top:5px;color:#173d52;font-size:25px;font-weight:800;line-height:1.2;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}.card{--k:rgba(255,255,255,.58);display:flex;min-width:0;flex-direction:column;gap:14px;padding:0 18px 17px;border:1px solid rgba(255,255,255,.72);border-radius:var(--radius-lg);background:rgba(248,252,250,.78);box-shadow:0 12px 30px rgba(20,57,74,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .18s,box-shadow .18s,transform .18s}.card:nth-child(4n+2){--k:rgba(219,239,246,.8)}.card:nth-child(4n+3){--k:rgba(236,241,218,.8)}.card:nth-child(4n+4){--k:rgba(246,229,221,.8)}.card:hover{transform:translateY(-3px);border-color:#fff;box-shadow:0 18px 36px rgba(20,57,74,.18)}
-.tabl{margin:0 -18px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.75);border-radius:20px 20px 0 0;background:var(--k);color:#42657a}.head{display:flex;align-items:center;gap:14px;min-width:0}.head>div{min-width:0}.ring{width:78px;height:78px;flex:none}.trk{stroke:rgba(48,93,111,.15)}.tick{stroke:#21475a}.rt{fill:#173d52;font:700 15px Inter,sans-serif}.name{min-width:0;overflow-wrap:anywhere;color:#17384b;font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.035em}
-.msg{padding:11px 13px;border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-left:3px solid var(--c);border-radius:11px;background:color-mix(in srgb,var(--c) 10%,white);color:#24475a;font-size:12px;line-height:1.5}.ok{--c:#4f936c}.warn{--c:#b88a35}.bad{--c:#c65c63}.none{--c:#78909c}
-.goal{display:grid;gap:7px;margin-top:2px}.goal-label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#587487;font-size:11px;font-weight:750}.goal-label b{color:#24576d;font-size:11px;font-variant-numeric:tabular-nums}.goal-track{display:block;width:100%;height:9px;overflow:hidden;border:0;border-radius:999px;background:rgba(53,100,120,.16)}.goal-track span{display:block;width:0;height:100%;border-radius:inherit;background:#65a9a0;transition:width .25s ease}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:3px}
-button{min-height:40px;padding:9px 13px;border:1px solid rgba(53,100,120,.2);border-radius:11px;background:rgba(255,255,255,.7);color:#21475a;font:inherit;cursor:pointer;transition:transform .16s,background .16s,border-color .16s,box-shadow .16s;-webkit-tap-highlight-color:transparent}button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 13px rgba(35,75,91,.12)}button:active:not(:disabled){transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #b8e34a;outline-offset:3px}
-.pri{border-color:#b8e34a;background:#b8e34a;color:#244638}.pb,.ab{flex:1;min-height:43px;border-radius:11px;font-size:12px;font-weight:800}.pb{border-color:rgba(76,144,100,.25);background:#e5f3df;color:#39754e}.ab{border-color:rgba(198,92,99,.24);background:#fae9e8;color:#b44d59}.pb.selected,.ab.selected{outline:2px solid currentColor;outline-offset:2px}
-.mark-actions{display:flex;gap:9px}.hour-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.hour-pick{display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 3px;border-radius:10px;background:rgba(220,237,241,.72);font-weight:800}.hour-pick span{font-size:17px;line-height:1.1}.hour-pick small{color:#5d7b8a;font-size:9px;font-weight:700}.sm{min-height:34px;padding:7px 11px;border-radius:9px;font-size:11px;font-weight:750}.dng{border-color:rgba(198,92,99,.4);color:#b44d59}
-.empty{grid-column:1/-1;padding:42px 18px;border:1px dashed rgba(255,255,255,.8);border-radius:var(--radius-lg);background:rgba(255,255,255,.5);color:#537083;text-align:center;font-size:14px;backdrop-filter:blur(12px)}.empty b{color:#173d52;font-weight:800}
-input{width:100%;min-width:0;padding:11px 12px;border:1px solid rgba(53,100,120,.22);border-radius:11px;background:rgba(255,255,255,.9);color:#173d52;font:inherit;font-size:16px}input:focus{outline:0;border-color:#6fa8b7;box-shadow:0 0 0 3px rgba(111,168,183,.18)}
-dialog{width:min(92vw,440px);max-height:min(88dvh,760px);overflow:auto;padding:23px;border:1px solid rgba(255,255,255,.75);border-radius:22px;background:#f5faf8;color:#173d52;box-shadow:0 22px 65px rgba(20,30,22,.22)}dialog::backdrop{background:rgba(16,43,58,.48);backdrop-filter:blur(5px)}dialog h2{margin:0 0 8px;font-size:23px;letter-spacing:-.04em}dialog label{display:block;margin:13px 0 5px;color:#587487;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}dialog form{display:flex;flex-direction:column;gap:2px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.err{min-height:18px;margin-top:9px;color:#b44d59;font-size:12px;font-weight:700}.end{justify-content:flex-end;margin-top:8px}
-.fab{position:fixed;right:17px;bottom:calc(17px + env(safe-area-inset-bottom,0px));z-index:15;display:none;padding:13px 18px;box-shadow:0 8px 22px rgba(25,65,78,.2)}.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:10px;max-width:min(92vw,520px);padding:9px 10px 9px 15px;transform:translateX(-50%);border:1px solid rgba(255,255,255,.5);border-radius:13px;background:#183b50;color:#fff;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.toast[hidden]{display:none}.toast button{padding:7px 12px;border:0;border-radius:8px;background:#d9f18a;color:#244638;font:700 10px "Space Mono",monospace;text-transform:uppercase}
-@media(min-width:681px) and (max-width:900px){main{padding-inline:24px}.nav{margin-inline:-24px;padding-inline:22px}.grid{gap:14px}.card{padding-inline:14px}.tabl{margin-inline:-14px;padding-inline:14px}}
-@media(max-width:680px){body{padding:7px 6px 20px}main{min-height:calc(100vh - 32px);padding:0 12px 88px;border-radius:20px}.nav{min-height:57px;margin:0 -12px 16px;padding:9px 12px;gap:7px}#add{display:none}.theme-toggle{min-height:37px;padding:7px 10px;font-size:11px}.fab{display:inline-flex;align-items:center;justify-content:center}.hero{min-height:0;margin-bottom:15px;padding:25px 15px 17px;border-radius:17px}.hero:after{right:-10%;width:52%;height:75%;opacity:.6}h1{font-size:clamp(37px,9.5vw,55px)}.namebox{margin-top:9px}.p1{left:0}.p2{right:-88px}.ovl{margin-top:16px}.stats{gap:7px;margin-top:14px}.stat{padding:9px 7px;border-radius:11px}.stat b{font-size:clamp(19px,5.5vw,24px)}.stat .l{font-size:8px;letter-spacing:0}.grid{grid-template-columns:1fr;gap:13px}.card{gap:12px;padding:0 13px 13px;border-radius:17px}.tabl{margin-inline:-13px;padding:10px 13px;border-radius:16px 16px 0 0}.head{gap:10px}.ring{width:66px;height:66px}.name{font-size:16px}.msg{padding:9px 11px}.foot{gap:5px}.foot>.row{gap:5px}dialog{padding:17px;border-radius:18px}}
-@media(max-width:380px){body{padding-inline:5px}main{padding-inline:9px}.nav{margin-inline:-9px;padding-inline:9px}.hero{padding-inline:11px}.stat{padding:8px 4px}.stat .l{font-size:7px}.card{padding-inline:10px}.tabl{margin-inline:-10px;padding-inline:10px}.head{gap:8px}.ring{width:60px;height:60px}.pb,.ab{min-height:40px;padding-inline:6px}.hour-picks{gap:4px}}
-@media(hover:none){.card:hover,button:hover:not(:disabled){transform:none;box-shadow:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition:none!important}}
+  <!-- 01. Document metadata -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Attendance Tracker – Student Attendance Calculator</title>
+  <meta name="description" content="Track class attendance by subject, calculate your overall percentage, set attendance targets, and see how many classes you can miss or need to attend. Free student attendance tracker.">
+  <meta name="keywords" content="attendance tracker, student attendance tracker, attendance calculator, class attendance calculator, college attendance tracker, school attendance tracker, subject wise attendance, attendance percentage calculator, attendance target calculator, how many classes can I miss, attendance management, student productivity">
+  <meta name="application-name" content="Attendance Tracker">
+  <meta name="author" content="Kaz">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#477b9b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Attendance Tracker – Student Attendance Calculator">
+  <meta property="og:description" content="Track attendance subject by subject, calculate percentages, and find out how many classes you can miss or need to attend.">
+  <meta property="og:site_name" content="Attendance Tracker">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Attendance Tracker – Student Attendance Calculator">
+  <meta name="twitter:description" content="A simple student attendance tracker with subject-wise percentages, attendance goals, and class calculations.">
 
-/* Editorial landscape theme */
-:root{color-scheme:light;--bg:#fff;--paper:#fff;--surface:#fff;--surface-2:#fbfaf7;--text:#242522;--muted:#85847d;--border:#eceae4;--accent:#e6b65e;--accent-strong:#242522;--accent-soft:#f8efd9;--success:#67916c;--warning:#bd9348;--danger:#bd6d65;--neutral:#92918a;--track:#eceae4;--shadow:0 8px 28px rgba(40,39,31,.045);--radius-lg:17px;--radius-xl:0}
-:root[data-theme="dark"],body[data-theme="dark"]{color-scheme:dark;--bg:#171a19;--paper:#1d2220;--surface:#242a27;--surface-2:#29302c;--text:#f3f1e9;--muted:#a7a69d;--border:#353a36;--accent:#e5bc72;--accent-strong:#f4f0e7;--accent-soft:#3b3426;--success:#91b994;--warning:#dfbd79;--danger:#df9188;--neutral:#a5a69e;--track:#39403b;--shadow:0 10px 30px rgba(0,0,0,.18)}
-body{padding:0 22px 50px;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
-main{max-width:1160px;min-height:100vh;padding:0 42px 58px;border:0;border-radius:0;background:var(--paper);box-shadow:none;backdrop-filter:none}
-.nav{min-height:66px;margin:0 -42px 0;padding:12px 42px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.9);backdrop-filter:blur(14px)}
-:root[data-theme="dark"] .nav,body[data-theme="dark"] .nav{background:rgba(29,34,32,.92)}
-.dot{width:25px;height:25px;border-radius:50%;background:#292a25;box-shadow:none}
-.tab-h{border:0;background:transparent;color:var(--text);padding-left:2px;font-size:10px}
-.cta,.pri{border:1px solid #242522;border-radius:999px;background:#242522;color:#fff;box-shadow:none}
-.theme-toggle{border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text)}
-.hero{position:relative;isolation:isolate;display:flex;min-height:470px;align-items:center;justify-content:flex-end;flex-direction:column;overflow:hidden;margin:0 -42px 0;padding:0 24px 48px;border:0;border-radius:0;background:linear-gradient(180deg,rgba(255,225,190,.18) 0%,rgba(255,231,202,.08) 35%,rgba(255,255,255,.92) 83%,#fff 100%),radial-gradient(ellipse at 50% 47%,#f5c8ad 0%,#f7cfae 19%,transparent 48%),linear-gradient(180deg,#f8c6a7 0%,#f5d8b1 42%,#d9c78b 43%,#a7b76d 56%,#e8d2a2 72%,#fff 100%);text-align:center;box-shadow:none;backdrop-filter:none}
-.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 18% 61%,#a8b96c 0 13%,transparent 34%),radial-gradient(ellipse at 82% 62%,#d5ae59 0 15%,transparent 37%),radial-gradient(ellipse at 50% 57%,#827b91 0 13%,transparent 30%),radial-gradient(ellipse at 6% 48%,#d7b36b 0 12%,transparent 28%),linear-gradient(180deg,transparent 0 55%,rgba(255,255,255,.15) 56%,rgba(255,255,255,.95) 85%);opacity:.9;pointer-events:none}
-.hero:after{content:"";position:absolute;z-index:-1;right:0;bottom:22%;left:0;width:auto;height:22%;border:0;border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(246,197,160,.9),rgba(255,255,255,.92));box-shadow:none;transform:scaleX(1.15);pointer-events:none}
-.hello{margin-bottom:12px;color:#645b4d;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.namebox{margin:5px 0 2px}h1{max-width:760px;color:#25241f;font-size:clamp(42px,6.5vw,72px);font-weight:650;line-height:1.02;letter-spacing:-.065em}
-.pill{padding:7px 11px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,255,255,.68);color:#4c4a42;box-shadow:0 5px 15px rgba(70,55,35,.08);backdrop-filter:blur(8px)}
-.p1{top:-25px;left:0}.p2{top:auto;right:-120px;bottom:-4px}
-.tag{margin-top:13px;border-radius:999px;background:rgba(255,255,255,.72);color:#68583b}
-.ovl{margin-top:26px;color:#746f64;font-size:10px;letter-spacing:.13em}.big{margin-top:5px;color:#242522;font-size:clamp(46px,7vw,68px);font-weight:650;letter-spacing:-.07em}
-.stats.stats-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:min(100%,700px);margin:0 auto;padding:28px 0 76px}
-.stats-panel .stat{padding:13px 22px;border:0;border-right:1px solid var(--border);border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;text-align:center}
-.stats-panel .stat:last-child{border-right:0}.stats-panel .stat .l{color:var(--muted);font-size:9px;letter-spacing:.1em}.stats-panel .stat b{margin-top:6px;color:var(--text);font-size:30px;font-weight:600}
-.grid{gap:16px}.card{gap:14px;padding:0 18px 18px;border:1px solid var(--border);border-radius:15px;background:var(--surface);box-shadow:0 5px 20px rgba(40,39,31,.035);backdrop-filter:none}
-.card:hover{transform:translateY(-2px);border-color:#dedbd1;box-shadow:0 10px 26px rgba(40,39,31,.07)}
-.tabl{border-bottom:1px solid var(--border);border-radius:14px 14px 0 0;background:var(--surface-2);color:var(--muted)}
-.name{color:var(--text);font-weight:650}.mu{color:var(--muted)}
-.msg{border-radius:9px;color:var(--text);background:var(--surface-2)}
-.goal{display:grid;gap:7px}.goal-label{color:var(--muted)}.goal-label b{color:var(--text)}.goal-track{height:7px;border:0;background:var(--track);box-shadow:none}.goal-track span{background:#c9a65d;box-shadow:none}
-button{border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);box-shadow:none}
-.pb{border-color:#dce8d8;background:#edf4e9;color:#47734e}.ab{border-color:#efdfdc;background:#fbefed;color:#a65d56}
-.hour-pick{background:var(--surface-2)}.hour-pick small{color:var(--muted)}
-.empty{border:1px dashed var(--border);border-radius:15px;background:var(--surface-2);color:var(--muted);backdrop-filter:none}.empty b{color:var(--text)}
-dialog{border:1px solid var(--border);border-radius:17px;background:var(--paper);color:var(--text)}dialog::backdrop{background:rgba(30,30,26,.35);backdrop-filter:blur(3px)}
-input{border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text)}
-.fab{border-radius:999px}.toast{border:0;border-radius:12px;background:#252622;color:white}.toast button{background:#f0d69d;color:#292820}
-@media(max-width:680px){body{padding:0 8px 24px}main{padding:0 14px 82px}.nav{margin:0 -14px 0;padding:10px 14px}.hero{min-height:410px;margin:0 -14px;padding:0 18px 36px}.hero:after{bottom:23%;height:18%}h1{font-size:clamp(38px,10vw,54px)}.p2{right:-92px}.stats.stats-panel{padding:20px 0 42px;gap:0}.stats-panel .stat{padding:10px 4px}.stats-panel .stat b{font-size:24px}.stats-panel .stat .l{font-size:8px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:0 13px 14px}.tabl{margin-inline:-13px;padding-inline:13px}.ring{width:66px;height:66px}}
-@media(max-width:380px){main{padding-inline:10px}.nav{margin-inline:-10px;padding-inline:10px}.hero{margin-inline:-10px}.p2{right:-82px}.stats-panel .stat b{font-size:21px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-</style>
+  <!-- 02. Search engine structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Attendance Tracker",
+    "description": "A free student attendance calculator for tracking subject-wise attendance, percentages, and attendance targets.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and local storage",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+  }
+  </script>
+
+  <!-- 03. Fonts and stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-<nav class="nav" aria-label="Top"><span class="dot"></span><span class="tab-h mono">Create · Track · Improve</span><span class="sp"></span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">◐</span><span class="theme-label">Theme</span></button><button class="cta" id="add" type="button">+ Add subject</button></nav>
+  <!-- 04. Main dashboard -->
+  <main>
+    <nav class="nav" aria-label="Top">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="tab-h mono">Create · Track · Improve</span>
+      <span class="sp"></span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-symbol" aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+      </button>
+      <button class="cta" id="add" type="button">+ Add subject</button>
+    </nav>
 
-<section class="hero" aria-label="Overall">
-  <div class="hello hw">A clearer view of your progress</div>
-  <div class="namebox"><span class="pill p1">Track hours</span><h1>Attendance, in focus</h1><span class="pill p2">Stay on target</span></div>
-  <div><span class="tag hw">Your semester at a glance</span></div>
-  <div class="ovl hw">overall attendance</div>
-  <div class="big" id="ov">—</div>
-</section>
-<section class="stats stats-panel" aria-label="Attendance summary"><div class="stat"><span class="l">Subjects</span><b id="sn">0</b></div><div class="stat"><span class="l">Below target</span><b id="sl">0</b></div><div class="stat"><span class="l">Hours held</span><b id="sh">0</b></div></section>
+    <!-- 05. Overall attendance hero -->
+    <section class="hero" aria-label="Overall">
+      <div class="hello hw">A clearer view of your progress</div>
+      <div class="namebox">
+        <span class="pill p1">Track hours</span>
+        <h1>Attendance, in focus</h1>
+        <span class="pill p2">Stay on target</span>
+      </div>
+      <div><span class="tag hw">Your semester at a glance</span></div>
+      <div class="ovl hw">overall attendance</div>
+      <div class="big" id="ov">—</div>
+    </section>
 
-<section class="grid" id="list" aria-live="polite"></section>
-<p class="mu hw" style="font-size:16px">Saved in this browser only.</p>
-</main>
+    <!-- 06. Summary metrics -->
+    <section class="stats stats-panel" aria-label="Attendance summary">
+      <div class="stat"><span class="l">Subjects</span><b id="sn">0</b></div>
+      <div class="stat"><span class="l">Below target</span><b id="sl">0</b></div>
+      <div class="stat"><span class="l">Hours held</span><b id="sh">0</b></div>
+    </section>
 
-<button class="pri fab" id="fab" type="button">+ Add subject</button>
-<div class="toast" id="toast" role="status" hidden></div>
-<dialog id="dlg">
-<form id="form" novalidate>
-  <h2 id="dt">Add subject</h2>
-  <label for="n">Subject name</label><input id="n" maxlength="60" autocomplete="off" placeholder="e.g. Anatomy">
-  <label for="t">Target attendance % (1–100)</label><input id="t" inputmode="numeric" value="75">
-  <div class="two"><div><label for="a">Attended hours so far</label><input id="a" inputmode="numeric" value="0"></div><div><label for="c">Total hours so far</label><input id="c" inputmode="numeric" value="0"></div></div>
-  <div class="err" id="err" role="alert"></div>
-  <div class="row end"><button type="button" id="cx" class="sm">Cancel</button><button class="pri" type="submit">Save</button></div>
-</form>
-</dialog>
+    <!-- 07. Subject cards are rendered here by app.js -->
+    <section class="grid" id="list" aria-live="polite"></section>
+    <p class="mu hw" style="font-size:16px">Saved in this browser only.</p>
+  </main>
 
-<script>
-(function () {
-  "use strict";
+  <!-- 08. Mobile add button and undo feedback -->
+  <button class="pri fab" id="fab" type="button">+ Add subject</button>
+  <div class="toast" id="toast" role="status" hidden></div>
 
-  // Storage and application state
-  var STORAGE_KEY = "attendance-v3";
-  var CIRCUMFERENCE = 226.19;
-  var subjects = [];
-  var pendingStatus = {};
-  var pendingDeleteId = null;
-  var editingId = null;
-  var toastTimer = null;
-  var lastMarkedId = null;
+  <!-- 09. Add/edit subject dialog -->
+  <dialog id="dlg">
+    <form id="form" novalidate>
+      <h2 id="dt">Add subject</h2>
+      <label for="n">Subject name</label>
+      <input id="n" maxlength="60" autocomplete="off" placeholder="e.g. Anatomy">
+      <label for="t">Target attendance % (1–100)</label>
+      <input id="t" inputmode="numeric" value="75">
+      <div class="two">
+        <div><label for="a">Attended hours so far</label><input id="a" inputmode="numeric" value="0"></div>
+        <div><label for="c">Total hours so far</label><input id="c" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="row end">
+        <button type="button" id="cx" class="sm">Cancel</button>
+        <button class="pri" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
 
-  function byId(id) {
-    return document.getElementById(id);
-  }
-
-  function clampInteger(value, min, max, fallback) {
-    var number = Math.floor(Number(value));
-    return isFinite(number) ? Math.min(max, Math.max(min, number)) : fallback;
-  }
-
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, function (character) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[character];
-    });
-  }
-
-  function createId() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-  }
-
-  function formatHours(count) {
-    return count + " hour" + (count === 1 ? "" : "s");
-  }
-
-  function percentage(attended, total) {
-    return total > 0
-      ? (Math.floor(attended * 1000 / total) / 10).toFixed(1)
-      : "0.0";
-  }
-
-  // Persistence
-  function loadSubjects() {
-    try {
-      var stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      if (!Array.isArray(stored)) stored = [];
-
-      subjects = stored
-        .filter(function (subject) {
-          return subject && typeof subject.name === "string" && subject.name.trim();
-        })
-        .map(function (subject) {
-          var total = clampInteger(subject.c, 0, 100000, 0);
-          var attended = Math.min(clampInteger(subject.a, 0, 100000, 0), total);
-          var history = Array.isArray(subject.u)
-            ? subject.u.filter(function (entry) {
-                return Array.isArray(entry) &&
-                  entry.length === 2 &&
-                  Number.isInteger(entry[0]) &&
-                  Number.isInteger(entry[1]) &&
-                  entry[0] >= 0 &&
-                  entry[1] >= 0 &&
-                  entry[0] <= entry[1];
-              }).slice(-50)
-            : [];
-
-          return {
-            id: String(subject.id || createId()),
-            name: subject.name.trim().slice(0, 60),
-            target: clampInteger(subject.t, 1, 100, 75),
-            attended: attended,
-            total: total,
-            history: history
-          };
-        });
-    } catch (error) {
-      subjects = [];
-    }
-  }
-
-  function saveSubjects() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(subjects.map(function (subject) {
-        return {
-          id: subject.id,
-          name: subject.name,
-          t: subject.target,
-          a: subject.attended,
-          c: subject.total,
-          u: subject.history
-        };
-      })));
-    } catch (error) {
-      // Storage may be unavailable; keep the current session usable.
-    }
-  }
-
-  // Attendance calculations
-  function getStatus(subject) {
-    if (subject.total <= 0) {
-      return {
-        className: "none",
-        message: "Mark your first hour to see where you stand.",
-        belowTarget: false
-      };
-    }
-
-    var difference = 100 * subject.attended - subject.target * subject.total;
-
-    if (difference >= 0) {
-      var hoursCanMiss = Math.floor(difference / subject.target);
-      return hoursCanMiss > 0
-        ? {
-            className: "ok",
-            message: "You can miss " + formatHours(hoursCanMiss) +
-              " and stay at " + subject.target + "% or above.",
-            belowTarget: false
-          }
-        : {
-            className: "warn",
-            message: "Right at target. Missing any hour drops you below " +
-              subject.target + "%.",
-            belowTarget: false
-          };
-    }
-
-    if (subject.target >= 100) {
-      return {
-        className: "bad",
-        message: "A 100% target can't be recovered after a missed hour.",
-        belowTarget: true
-      };
-    }
-
-    return {
-      className: "bad",
-      message: "Attend the next " +
-        formatHours(Math.ceil(-difference / (100 - subject.target))) +
-        " in a row to reach " + subject.target + "%.",
-      belowTarget: true
-    };
-  }
-
-  function progressPercent(subject) {
-    if (!subject.total) return 0;
-    return Math.min(100, Math.floor(
-      (subject.attended / subject.total * 100) / subject.target * 100
-    ));
-  }
-
-  // Subject card rendering
-  function renderSubject(subject, index) {
-    var status = getStatus(subject);
-    var attendance = percentage(subject.attended, subject.total);
-    var circumferenceOffset = CIRCUMFERENCE *
-      (1 - Math.min(100, Number(attendance)) / 100);
-    var deleteControls = pendingDeleteId === subject.id
-      ? '<button class="sm dng" data-action="confirm-delete">Confirm</button>' +
-        '<button class="sm" data-action="cancel-delete">Cancel</button>'
-      : '<button class="sm" data-action="delete">Delete</button>';
-
-    var hourButtons = [1, 2, 3, 4, 5].map(function (hours) {
-      return '<button class="hour-pick" data-action="mark-hours" data-hours="' +
-        hours + '" ' + (pendingStatus[subject.id] ? "" : "disabled") + '>' +
-        '<span>' + hours + '</span><small>hr' +
-        (hours === 1 ? "" : "s") + '</small></button>';
-    }).join("");
-
-    return '<article class="card" data-id="' + escapeHtml(subject.id) + '">' +
-      '<div class="tabl mono">+ Subject ' +
-      ("0" + (index + 1)).slice(-2) + '</div>' +
-      '<div class="head">' +
-        '<svg class="ring" viewBox="0 0 84 84" role="img" aria-label="' +
-          attendance + ' percent">' +
-          '<circle class="trk" cx="42" cy="42" r="36" fill="none" stroke-width="7"/>' +
-          (subject.total > 0
-            ? '<circle cx="42" cy="42" r="36" fill="none" style="stroke:var(--' +
-              status.className + ')" stroke-width="7" stroke-linecap="round" ' +
-              'stroke-dasharray="' + CIRCUMFERENCE + '" stroke-dashoffset="' +
-              circumferenceOffset + '" transform="rotate(-90 42 42)"/>'
-            : "") +
-          '<line class="tick" x1="42" y1="1" x2="42" y2="11" stroke-width="2.5" ' +
-            'stroke-linecap="round" transform="rotate(' +
-            (subject.target * 3.6) + ' 42 42)"/>' +
-          '<text class="rt" x="42" y="47" text-anchor="middle">' +
-            attendance + '%</text>' +
-        '</svg>' +
-        '<div><div class="name">' + escapeHtml(subject.name) + '</div>' +
-          '<div class="mu">' + subject.attended + ' of ' + subject.total +
-          ' hours · target ' + subject.target + '%</div></div>' +
-      '</div>' +
-      '<div class="msg ' + status.className + '">' +
-        escapeHtml(status.message) + '</div>' +
-      '<div class="mark-actions">' +
-        '<button class="pb ' + (pendingStatus[subject.id] === "P" ? "selected" : "") +
-          '" data-action="present" aria-pressed="' +
-          (pendingStatus[subject.id] === "P") + '">Present</button>' +
-        '<button class="ab ' + (pendingStatus[subject.id] === "A" ? "selected" : "") +
-          '" data-action="absent" aria-pressed="' +
-          (pendingStatus[subject.id] === "A") + '">Absent</button>' +
-      '</div>' +
-      '<div class="hour-picks" aria-label="Choose number of hours">' +
-        hourButtons + '</div>' +
-      '<div class="foot">' +
-        '<button class="sm" data-action="undo" ' +
-          (subject.history.length ? "" : "disabled") + '>Undo</button>' +
-        '<span class="row"><button class="sm" data-action="edit">Edit</button>' +
-          deleteControls + '</span>' +
-      '</div>' +
-    '</article>';
-  }
-
-  function render() {
-    var attendedTotal = 0;
-    var hoursTotal = 0;
-    var belowTargetCount = 0;
-
-    subjects.forEach(function (subject) {
-      attendedTotal += subject.attended;
-      hoursTotal += subject.total;
-      if (getStatus(subject).belowTarget) belowTargetCount++;
-    });
-
-    byId("ov").textContent = percentage(attendedTotal, hoursTotal) + "%";
-    byId("sn").textContent = subjects.length;
-    byId("sl").textContent = belowTargetCount;
-    byId("sh").textContent = hoursTotal;
-
-    byId("list").innerHTML = subjects.length
-      ? subjects.map(renderSubject).join("")
-      : '<div class="empty"><b>No subjects yet</b><br>' +
-        'Tap “+ Add subject” to start tracking.</div>';
-  }
-
-  // Undo and feedback
-  function undoSubject(subject) {
-    var lastEntry = subject.history.pop();
-    if (!lastEntry) return;
-
-    subject.attended = Math.max(0, subject.attended - lastEntry[0]);
-    subject.total = Math.max(0, subject.total - lastEntry[1]);
-  }
-
-  function showToast(subject, message) {
-    lastMarkedId = subject ? subject.id : null;
-    var toast = byId("toast");
-
-    toast.innerHTML = subject
-      ? '<span>' + escapeHtml(message) +
-        '</span><button type="button" id="toastUndo">Undo</button>'
-      : escapeHtml(message);
-
-    toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toast.hidden = true;
-      lastMarkedId = null;
-    }, 4000);
-  }
-
-  // Subject actions
-  function handleSubjectAction(event) {
-    var button = event.target.closest("button[data-action]");
-    if (!button) return;
-
-    var card = button.closest("[data-id]");
-    var subjectId = card && card.getAttribute("data-id");
-    var subject = subjects.find(function (item) {
-      return item.id === subjectId;
-    });
-    if (!subject) return;
-
-    var action = button.getAttribute("data-action");
-
-    if (action === "delete") {
-      pendingDeleteId = subjectId;
-      render();
-      return;
-    }
-
-    if (action === "cancel-delete") {
-      pendingDeleteId = null;
-      render();
-      return;
-    }
-
-    pendingDeleteId = null;
-
-    if (action === "edit") {
-      openDialog(subject);
-      return;
-    }
-
-    if (action === "present" || action === "absent") {
-      pendingStatus[subjectId] = action === "present" ? "P" : "A";
-      render();
-      return;
-    }
-
-    if (action === "mark-hours") {
-      var selectedStatus = pendingStatus[subjectId];
-      var hours = clampInteger(button.getAttribute("data-hours"), 1, 5, 1);
-      if (!selectedStatus) return;
-
-      var attendedHours = selectedStatus === "P" ? hours : 0;
-      subject.attended += attendedHours;
-      subject.total += hours;
-      subject.history.push([attendedHours, hours]);
-      if (subject.history.length > 50) subject.history.shift();
-
-      delete pendingStatus[subjectId];
-      saveSubjects();
-      render();
-      showToast(subject, subject.name + ": " +
-        (selectedStatus === "P" ? "Present" : "Absent") + " · " + hours + "h");
-      return;
-    }
-
-    if (action === "undo") {
-      undoSubject(subject);
-    } else if (action === "confirm-delete") {
-      delete pendingStatus[subjectId];
-      subjects = subjects.filter(function (item) {
-        return item.id !== subjectId;
-      });
-    }
-
-    saveSubjects();
-    render();
-  }
-
-  // Add and edit dialog
-  function openDialog(subject) {
-    editingId = subject ? subject.id : null;
-    byId("dt").textContent = subject ? "Edit subject" : "Add subject";
-    byId("n").value = subject ? subject.name : "";
-    byId("t").value = subject ? subject.target : 75;
-    byId("a").value = subject ? subject.attended : 0;
-    byId("c").value = subject ? subject.total : 0;
-    byId("err").textContent = "";
-    byId("dlg").showModal();
-    byId("n").focus();
-  }
-
-  function parseNonNegativeInteger(value) {
-    var trimmed = String(value).trim();
-    if (!trimmed) return 0;
-
-    var number = Number(trimmed);
-    return Number.isInteger(number) && number >= 0 && number <= 100000
-      ? number
-      : NaN;
-  }
-
-  function handleFormSubmit(event) {
-    event.preventDefault();
-
-    var name = byId("n").value.trim();
-    var targetText = String(byId("t").value).trim();
-    var target = Number(targetText);
-    var attended = parseNonNegativeInteger(byId("a").value);
-    var total = parseNonNegativeInteger(byId("c").value);
-    var error = "";
-
-    if (!name) {
-      error = "Enter a subject name.";
-    } else if (subjects.some(function (subject) {
-      return subject.id !== editingId &&
-        subject.name.toLowerCase() === name.toLowerCase();
-    })) {
-      error = "That subject already exists.";
-    } else if (!targetText || !Number.isInteger(target) || target < 1 || target > 100) {
-      error = "Target must be a whole number from 1 to 100.";
-    } else if (isNaN(attended) || isNaN(total)) {
-      error = "Hours must be whole numbers (0 or more).";
-    } else if (attended > total) {
-      error = "Attended hours can't be more than total hours.";
-    }
-
-    byId("err").textContent = error;
-    if (error) return;
-
-    var existing = subjects.find(function (subject) {
-      return subject.id === editingId;
-    });
-
-    if (existing) {
-      existing.name = name;
-      existing.target = target;
-      existing.attended = attended;
-      existing.total = total;
-      existing.history = [];
-    } else {
-      subjects.push({
-        id: createId(),
-        name: name,
-        target: target,
-        attended: attended,
-        total: total,
-        history: []
-      });
-    }
-
-    byId("dlg").close();
-    saveSubjects();
-    render();
-  }
-
-  // Theme preference: saved choice overrides the operating-system preference.
-  var THEME_KEY = "attendance-theme";
-  function applyTheme(theme) {
-    var root = document.documentElement;
-    var body = document.body;
-    if (theme === "light" || theme === "dark") {
-      root.setAttribute("data-theme", theme);
-      body.setAttribute("data-theme", theme);
-    } else {
-      root.removeAttribute("data-theme");
-      body.removeAttribute("data-theme");
-    }
-    var dark = theme === "dark" || (!theme && window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches);
-    var toggle = byId("themeToggle");
-    if (toggle) {
-      toggle.setAttribute("aria-pressed", String(dark));
-      toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-      toggle.innerHTML = '<span class="theme-symbol" aria-hidden="true">' +
-        (dark ? '☼' : '◐') + '</span><span class="theme-label">' +
-        (dark ? 'Light' : 'Dark') + '</span>';
-    }
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#1c2921" : "#eef2ec");
-  }
-  function initTheme() {
-    var saved = null;
-    try { saved = localStorage.getItem(THEME_KEY); } catch (error) {}
-    applyTheme(saved === "light" || saved === "dark" ? saved : null);
-    byId("themeToggle").addEventListener("click", function () {
-      var current = document.documentElement.getAttribute("data-theme");
-      var darkNow = current === "dark" || (!current && window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches);
-      var next = darkNow ? "light" : "dark";
-      try { localStorage.setItem(THEME_KEY, next); } catch (error) {}
-      applyTheme(next);
-    });
-  }
-
-  // Event listeners and startup
-  byId("list").addEventListener("click", handleSubjectAction);
-  byId("toast").addEventListener("click", function (event) {
-    if (!event.target.closest("#toastUndo") || !lastMarkedId) return;
-
-    var subject = subjects.find(function (item) {
-      return item.id === lastMarkedId;
-    });
-
-    if (subject) {
-      undoSubject(subject);
-      saveSubjects();
-      render();
-    }
-
-    byId("toast").hidden = true;
-    lastMarkedId = null;
-    clearTimeout(toastTimer);
-  });
-
-  byId("add").addEventListener("click", function () {
-    openDialog(null);
-  });
-  byId("fab").addEventListener("click", function () {
-    openDialog(null);
-  });
-  byId("cx").addEventListener("click", function () {
-    byId("dlg").close();
-  });
-  byId("form").addEventListener("submit", handleFormSubmit);
-
-  initTheme();
-  loadSubjects();
-  render();
-})();
-</script>
+  <!-- 10. Application logic -->
+  <script src="app.js" defer></script>
 </body>
 </html>
